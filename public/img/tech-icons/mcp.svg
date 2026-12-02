@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48">
+  <rect width="48" height="48" rx="10" fill="#1E4D3B" />
+  <text x="24" y="26" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-weight="800" font-size="15" letter-spacing="-0.4" fill="#DDF160">MCP</text>
+  <text x="24" y="37" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-weight="600" font-size="7.5" fill="#DDF160" opacity="0.82">agent</text>
+</svg>

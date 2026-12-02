@@ -1,27 +1,10 @@
-# Logs
-logs
-*.log
-npm-debug.log*
-yarn-debug.log*
-yarn-error.log*
-pnpm-debug.log*
-lerna-debug.log*
-
-node_modules
-dist
-dist-ssr
-*.local
-
-# Editor directories and files
-!.vscode/extensions.json
-.idea
+node_modules/
+.next/
+out/
+_original_scrape/
+.env*.local
+tsconfig.tsbuildinfo
+next-env.d.ts
+.vercel/
 .DS_Store
-*.suo
-*.ntvs*
-*.njsproj
-*.sln
-*.sw?
-branch_structure.json
-temp_auto_push.bat
-temp_interactive_push.bat
-.env
+public/img/generated/

@@ -1,0 +1,21 @@
+[
+  {
+    "title": "Home",
+    "submenu": [
+      { "label": "Studio Overview", "href": "/" },
+      { "label": "Featured Systems", "href": "/home-main" }
+    ]
+  },
+  {
+    "title": "Works",
+    "href": "/works"
+  },
+  {
+    "title": "About & Resume",
+    "href": "/about"
+  },
+  {
+    "title": "Contact",
+    "href": "/contact"
+  }
+]

@@ -1,0 +1,65 @@
+[
+  {
+    "title": "WITTY Technology Limited (WIZZY AI & Fintech Systems)",
+    "url": "/about#experience",
+    "image": "/img/awards/fintech-hover.webp",
+    "imageWidth": 600,
+    "imageHeight": 600,
+    "tags": ["Fintech", "Go & React"],
+    "date": "2026"
+  },
+  {
+    "title": "Moxie0.2-14B-T4-preview (260 Monthly HF Downloads)",
+    "url": "/works/moxie-learn",
+    "image": "/img/awards/moxie-hover.webp",
+    "imageWidth": 600,
+    "imageHeight": 600,
+    "tags": ["Qwen3-14B", "Open Weights"],
+    "date": "2026"
+  },
+  {
+    "title": "Mercado Libre & Arc.io Critical Vulnerability Reports",
+    "url": "/about#security",
+    "image": "/img/awards/security-hover.webp",
+    "imageWidth": 600,
+    "imageHeight": 600,
+    "tags": ["HackerOne", "Bugcrowd"],
+    "date": "2025-2026"
+  },
+  {
+    "title": "Lincoln University Student Lecturer (React.js & React Native)",
+    "url": "/about#teaching",
+    "image": "/img/awards/teaching-hover.webp",
+    "imageWidth": 600,
+    "imageHeight": 600,
+    "tags": ["React & RN", "65/74 Passed"],
+    "date": "2025-2026"
+  },
+  {
+    "title": "Prompt Dock: Local-First AI Prompt Workspace",
+    "url": "/works/prompt-dock",
+    "image": "/img/awards/promptdock-hover.webp",
+    "imageWidth": 600,
+    "imageHeight": 600,
+    "tags": ["AI Tooling", "NVIDIA & Groq"],
+    "date": "2026"
+  },
+  {
+    "title": "2x CSE Sports Week Champion & U-15 Academy Captain",
+    "url": "/about#athletics",
+    "image": "/img/awards/football-hover.webp",
+    "imageWidth": 600,
+    "imageHeight": 600,
+    "tags": ["Football", "Volleyball"],
+    "date": "2022-2025"
+  },
+  {
+    "title": "Professional Scrum Master I (PSM I)",
+    "url": "/King-Jethro-Jerry-CV-Updated.pdf",
+    "image": "/img/awards/scrum-hover.webp",
+    "imageWidth": 600,
+    "imageHeight": 600,
+    "tags": ["Agile", "Delivery"],
+    "date": "2024"
+  }
+]
