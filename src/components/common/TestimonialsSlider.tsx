@@ -31,7 +31,9 @@ export default function TestimonialsSlider() {
                           <div className="col-12 mxd-grid-item no-margin">
                             <div className="mxd-section-title__descr">
                               <p className="anim-uni-in-up">
-                                Verified bug bounty disclosures across HackerOne and Bugcrowd alongside open-weight AI releases on Hugging Face.
+                                Verified bug bounty disclosures across HackerOne
+                                and Bugcrowd alongside open-weight AI releases
+                                on Hugging Face.
                               </p>
                             </div>
                           </div>
@@ -104,7 +106,11 @@ export default function TestimonialsSlider() {
                                 text="View Record"
                                 className="btn btn-anim btn-default btn-small btn-outline slide-right-up anim-uni-in-up"
                                 href={item.projectPage}
-                                target={item.projectPage.startsWith("http") ? "_blank" : undefined}
+                                target={
+                                  item.projectPage.startsWith("http")
+                                    ? "_blank"
+                                    : undefined
+                                }
                               >
                                 <i className="ph ph-arrow-up-right" />
                               </AnimatedButton>

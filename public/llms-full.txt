@@ -1,0 +1,149 @@
+# King Jethro (Jethro Oluwaseun Jerry) — Complete Engineering & Research Dossier
+
+> Full-Stack Engineer & CTO | AI, Fintech, React & Go | Open-Weight Model Author | Bug Bounty Security Researcher
+
+## Identity & Contact
+
+- **Full Name**: Jethro Oluwaseun Jerry
+- **Brand / Alias**: King Jethro (`@kingjethro999` on GitHub, `KingJet999` on Hugging Face)
+- **Location**: Abuja, Federal Capital Territory, Nigeria (WAT / UTC+1, Remote Worldwide)
+- **Email**: jethrojerrybj@gmail.com
+- **Phone / WhatsApp**: +234 907 724 9922
+- **Portfolio URL**: https://jethroportfolio.vercel.app
+- **Resume PDF**: https://jethroportfolio.vercel.app/King-Jethro-Jerry-CV-Updated.pdf
+- **GitHub**: https://github.com/kingjethro999
+- **Hugging Face**: https://huggingface.co/KingJet999
+- **LinkedIn**: https://www.linkedin.com/in/king-jethro-jerry/
+- **X (Twitter)**: https://x.com/IamKingJethro
+
+## Summary
+
+I build full-stack web and mobile products, Go backend microservices, developer tooling, open-weight language models, and verified security disclosures on HackerOne and Bugcrowd. My work includes CTO leadership at Swift AI Recruit and 7EVEN Corp, fintech and WIZZY AI engineering at WITTY Technology Limited across crypto, arbitrage, USDC payments, and digital dollar flows, lecturing React.js and React Native at Lincoln University College (2025-2026), and captaining championship football and volleyball teams.
+
+## Experience
+
+1. **AI Developer & Frontend Developer (Web and Mobile) — WITTY Technology Limited (WITTYTECH-IO)** (Feb 2026 – Sep 2026, Full-time)
+   - Contributed to WIZZY AI and customer-facing web and mobile frontends for a fintech platform covering crypto, arbitrage, predictive trading, import/export, USDC payments, and digital dollar asset storage.
+   - Contributed to Go backend APIs and microservices powering live exchange rates, cross-border transfers, USDC flows, arbitrage, and predictive trading systems.
+   - Resolved backend KYC synchronization issues across two identity verification providers supporting digital dollar and local transactions.
+   - Built and trained a Python liveness-detection engine with guided capture prompts, fixed verification submission flows, engineered transaction PDF exports, and authored prompts for an AI WhatsApp assistant.
+
+2. **CTO & DevOps Engineer — 7EVEN Corp** (May 2026 – Jun 2026, Freelance)
+   - Directed technical strategy and DevOps workflows across client and internal AI software engagements as CTO.
+   - Integrated third-party AI image and video generation services into Hermes marketing production pipelines with an explicit pre-publication human review stage.
+
+3. **Student Lecturer (React.js & React Native) — Lincoln College of Science Management and Technology (University)** (Nov 2025 – Jun 2026, Abuja | Teaching)
+   - Appointed Student Lecturer to lead React.js and React Native instruction within the software engineering curriculum after the Head of Department departed.
+   - Delivered 3-hour practical classes three times per week across three intakes over two semesters alongside final-year project and industrial training work.
+   - Taught 70+ students across three intakes with an 88% pass rate (grades C+ to A), with graduates moving into practical software development roles.
+
+4. **UI/UX Designer & Backend Developer — Campor** (Dec 2025, Contract)
+   - Built backend services with Django and MongoDB for a school marketplace platform, designing RESTful APIs, schemas, and connected application screens.
+
+5. **Full-Stack Developer — Alignify** (Sep 2025, Contract)
+   - Developed the backend of an AI-powered HR system using Python and FastAPI, building and integrating the React frontend.
+
+6. **CTO & Full-Stack Developer — Swift AI Recruit** (2025, Contract)
+   - Led technology as CTO and sole full-stack developer of a hiring platform similar to Indeed, delivering frontend UI, backend APIs, database schema design, RBAC, Kanban candidate triage, and AI screening end to end.
+
+7. **Independent Bug Bounty Security Researcher — HackerOne & Bugcrowd** (2024 – Present, Independent / Remote)
+   - Reported and verified 2 Critical vulnerabilities in Mercado Libre (HackerOne) and 1 Critical + 1 Medium vulnerability in Arc.io (Bugcrowd).
+   - Disclosed 1 Medium vulnerability in PayPal (HackerOne) and 1 Medium + 2 Low vulnerabilities in Supabase across infrastructure and API targets.
+
+8. **Full-Stack Developer — Aquilla Cyber** (2024 – 2025, Freelance)
+   - Built AquillaBlog and an internal Learning Management System (LMS), implementing Express + TypeScript controllers, MongoDB CRUD, Mongoose schemas, and paginated API queries (100+ active users, 98% uptime).
+
+9. **WordPress Developer — IceWebDezignz** (2021, Kurudu, Abuja)
+   - Developed WordPress websites for international client engagements, customizing responsive themes, security configurations, and technical SEO baselines.
+
+## Open-Weight AI Models (Hugging Face)
+
+- **Moxie 0.2 (14B T4 Preview)** (`KingJet999/Moxie0.2-14B-T4-preview`)
+  - Base Model: Qwen3-14B | License: Apache-2.0
+  - Downloads: 260 monthly downloads (as of Dec 2, 2026)
+  - Evaluation: 91/117 on a custom educational reasoning and synthesis evaluation suite
+  - Artifacts: GGUF & Ollama ready
+  - URL: https://huggingface.co/KingJet999/Moxie0.2-14B-T4-preview
+
+- **Moxie 0.1 (7B Coder Fine-Tune)** (`KingJet999/Moxie0.1`)
+  - Base Model: Qwen2.5-Coder-7B-Instruct
+  - Downloads: 50 total downloads (as of Dec 2, 2026)
+  - Focus: Structured code explanation, curriculum guidance, and notebook study workflows
+  - URL: https://huggingface.co/KingJet999/Moxie0.1
+
+## Verified Bug Bounty Disclosures
+
+- **Mercado Libre (HackerOne)**: 2 Critical vulnerabilities — Two valid Critical-severity vulnerability reports submitted and accepted via HackerOne.
+- **Arc.io (Bugcrowd)**: 1 Critical, 1 Medium — Identified and responsibly disclosed one Critical and one Medium severity issue.
+- **PayPal (HackerOne)**: 1 Medium — Valid Medium-severity security finding accepted through PayPal bug bounty triage.
+- **Supabase (H1 & Bugcrowd)**: 1 Medium, 2 Low — Three valid vulnerability disclosures accepted across infrastructure and API surfaces.
+
+## Shipped Projects & Case Studies (23 Total)
+
+1. **WITTY Fintech & WIZZY AI** (`/works/witty-fintech-wizzy-ai`) — Full-Stack Web | Feb–Sep 2026 | Go, React, TypeScript, Python, Microservices, USDC
+2. **Moxie Learn & Moxie Models** (`/works/moxie-learn`) — AI & Models | 2025–2026 | Next.js, Qwen3-14B, PyTorch, Hugging Face, GGUF | Repo: https://github.com/kingjethro999/moxielearn
+3. **Prompt Dock** (`/works/prompt-dock`) — AI & Models | 2026 | Next.js, TypeScript, PostgreSQL, NVIDIA, Groq, Gemini API | Live: https://thepromptdock.vercel.app | Repo: https://github.com/kingjethro999/promptdock
+4. **GOO CLI** (`/works/goo-cli`) — Developer Tools | 2026 | Go, JSON-RPC, SQLite, MCP, GitHub Actions, CLI | Repo: https://github.com/kingjethro999/goo
+5. **HauntView** (`/works/hauntview`) — Security & Testing | 2026 | TypeScript, Playwright, WCAG, MCP | 25 deterministic fault rites | Repo: https://github.com/kingjethro999/hauntview
+6. **Zelthia** (`/works/zelthia`) — AI & Models | 2026 | Next.js, TypeScript, FDA Data, AI | Live: https://zelthia.vercel.app | Repo: https://github.com/kingjethro999/zelthia
+7. **Hermes AI Pipeline (7EVEN Corp)** (`/works/hermes-7even-corp`) — AI & Models | May–Jun 2026 | AI Media, DevOps, Automation, CTO
+8. **Zyrk Package Manager** (`/works/zyrk`) — Systems & Native | 2026 | Node.js, TypeScript, CAS, Vitest, CLI | Repo: https://github.com/kingjethro999/zyrk
+9. **Dev Marketplace** (`/works/dev-marketplace`) — Developer Tools | 2026 | CLI, Agent Skills (216+), LSP, TypeScript | Repo: https://github.com/kingjethro999/dev-marketplace
+10. **Sayn Programming Language** (`/works/sayn-lang`) — Systems & Native | 2026 | Rust, Compiler, Language Design, Systems | Repo: https://github.com/kingjethro999/sayn
+11. **unixsr (usr)** (`/works/unixsr`) — Developer Tools | 2026 | TypeScript, Python, HTTP Client, RESTful APIs | Live: https://unix-gules.vercel.app | Repo: https://github.com/kingjethro999/usr
+12. **D.A.R.K** (`/works/dark-launcher`) — Systems & Native | 2025–2026 | Kotlin, Android, Terminal | Live: https://d-a-r-k.vercel.app | Repo: https://github.com/kingjethro999/D.A.R.K
+13. **Dev Space** (`/works/dev-space`) — Full-Stack Web | 2025 | Next.js, TypeScript, Tailwind CSS, Firebase | Live: https://the-dev-space.vercel.app | Repo: https://github.com/kingjethro999/Dev-Space
+14. **Ignite DSL** (`/works/ignite-dsl`) — Developer Tools | 2025 | TypeScript, React Native, Expo, CLI (+67% setup speed) | Live: https://ignitedocs.vercel.app | Repo: https://github.com/kingjethro999/Ignite
+15. **Figma MCP** (`/works/figma-mcp`) — Developer Tools | 2025 | TypeScript, Node.js, Figma, MCP | Live: https://figma-mcp-lilac.vercel.app | Repo: https://github.com/kingjethro999/figma-mcp
+16. **VoxTalent** (`/works/vox-talent`) — AI & Models | 2025 | Next.js, React, Gemini API, ElevenLabs | Live: https://vox-talent.vercel.app | Repo: https://github.com/kingjethro999/VoxTalent
+17. **Swift AI Recruit** (`/works/swift-ai-recruit`) — Full-Stack Web | 2025 | Next.js, TypeScript, Supabase, PostgreSQL, Gemini API | Live: https://swift-ai-recruit.vercel.app
+18. **Aquilla Blog & LMS** (`/works/aquilla-blog`) — Full-Stack Web | 2024–2025 | TypeScript, Express, MongoDB, Next.js, PHP, MySQL | Live: https://aquillablog.vercel.app | Repo: https://github.com/kingjethro999/aquillablog
+19. **Accel_Sim** (`/works/accel-sim`) — AI & Models | 2025–2026 | Python, Transformers, Systems, PyTorch | Repo: https://github.com/kingjethro999/Accel_Sim
+20. **3d-viewre** (`/works/3d-viewre`) — Full-Stack Web | 2025 | Next.js, Three.js, React Three Fiber, WebGL | Repo: https://github.com/kingjethro999/3d-viewre
+21. **Vex Anonymous Platform** (`/works/vex`) — Full-Stack Web | 2025 | Next.js, TypeScript, Supabase, Cloudinary | Live: https://vex-anonymous.vercel.app
+22. **Vibe Flow** (`/works/vibe-flow`) — Systems & Native | 2025 | React Native, Expo, Supabase, TypeScript | Live: https://vibe-flow-launch.vercel.app
+23. **School Management Ecosystem** (`/works/school-management`) — Full-Stack Web | 2024–2025 | PHP, MySQL, JavaScript, Tailwind CSS | Live: https://pageland-three.vercel.app
+
+### Additional Live Deployments
+
+- unixsr Docs & Site: https://unix-gules.vercel.app
+- The Mines: https://www.themines.space
+- AttendScan: https://attend-scan-three.vercel.app
+- LincolnScan: https://lincolnscan.vercel.app
+- Latestx: https://latestx.vercel.app
+- StreamHub: https://thestreamhub.vercel.app
+- MaskedVoice: https://maskedvoice.vercel.app
+- web-ball: https://github.com/kingjethro999/web-ball
+- Favour Studio: https://favourstudio.vercel.app
+- Mide Fashion: https://midefashion.vercel.app
+- 7Corp: https://7corp.vercel.app
+- Weytin: https://weytin.vercel.app
+
+## Technical Stack
+
+- **Backend, Systems & APIs**: Go (Golang), Rust, Python, Node.js, Express, FastAPI, Django, PHP & Laravel, C# & C++, RESTful APIs, GraphQL, JSON-RPC, Microservices, Goroutines & Contexts
+- **Frontend, Mobile & 3D**: TypeScript, JavaScript, React.js, Next.js (App Router), React Native, Expo, Kotlin (Android), Tailwind CSS, Three.js / WebGL, HTML5 & CSS3, Figma UI/UX, WordPress
+- **AI, Open Weights & Agents**: PyTorch, Hugging Face (Qwen3 / Qwen2.5), GGUF & Ollama, Model Context Protocol (MCP), NVIDIA NIM & Groq, Gemini API, Python Liveness Detection, ElevenLabs, WIZZY AI
+- **Databases & Persistence**: PostgreSQL, MongoDB & Mongoose, SQLite, MySQL, Supabase (Postgres & RLS), Firebase, Database Schema Design
+- **DevOps, QA & AppSec**: Docker, Kubernetes, AWS / Cloud Services, GitHub Actions CI/CD, GoReleaser, Git, Playwright (HauntView), Vitest, HackerOne & Bugcrowd, WCAG Audits, Professional Scrum (PSM I)
+
+## Education & Certifications
+
+- **BSc in Networking and Cybersecurity** — Undergraduate Degree Program (300 Level | In Progress)
+- **National Diploma in Computer Software Engineering** — Lincoln College of Science Management and Technology, Nigeria (Completed)
+- **Certifications**: Professional Scrum Master I (PSM I, 2024), CMS Development with WordPress (2021), SEO Optimization Fundamentals (2021)
+
+## Athletics & Leadership
+
+- **Football Academy U-15 Captain & U-19 Finalist** (Nov 2022): Champions (U-15) & Runners-Up (U-19); 7 assists and 1 goal in 3 games; converted winning penalty in 5-3 shootout.
+- **CSE Overall Inter-Departmental Sports Week Champion (2x)** (July 2024 & July 2025): Football (2024) and Football + Volleyball sweep (2025).
+- **Within-Department Semester Competition Winner (2x)** (2nd & 3rd Semesters): 3 goals and 4 assists from centre back in 2nd semester title run.
+- **Abuja vs Keffi Cross-Campus Football Champion**: Starting Left Back (Winners).
+- **College Bloodstrike Mobile Esports Tournament**: Runner-Up (2nd Place).
+
+## Frequently Asked Questions
+
+- **Who is Jethro Oluwaseun Jerry (King Jethro)?** Full-Stack Engineer, CTO, AI Researcher, and Bug Bounty Security Researcher based in Abuja, Nigeria and working remotely worldwide.
+- **What open-weight AI models has King Jethro published?** Moxie 0.2 (14B T4 Preview, Qwen3-14B, Apache-2.0, 260 monthly downloads, 91/117 eval) and Moxie 0.1 (Qwen2.5-Coder-7B-Instruct, 50 total downloads) on Hugging Face.
+- **What verified security vulnerabilities has King Jethro disclosed?** 2 Critical in Mercado Libre (HackerOne), 1 Critical + 1 Medium in Arc.io (Bugcrowd), 1 Medium in PayPal (HackerOne), and 1 Medium + 2 Low in Supabase (H1 & Bugcrowd).
+- **How can teams hire or collaborate with King Jethro?** Email jethrojerrybj@gmail.com, phone/WhatsApp +234 907 724 9922, or via https://jethroportfolio.vercel.app/contact.

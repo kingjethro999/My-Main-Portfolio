@@ -1,0 +1,45 @@
+# King Jethro (Jethro Oluwaseun Jerry)
+
+> Full-Stack Engineer, CTO, Open-Weight AI Researcher, and Bug Bounty Security Researcher based in Abuja, Nigeria (WAT / UTC+1), working remotely worldwide.
+
+King Jethro (@kingjethro999) builds production fintech systems, Go microservices, Rust compilers, developer CLI tools, open-weight language models on Hugging Face, and verified vulnerability disclosures on HackerOne and Bugcrowd.
+
+## Core Pages
+
+- [Portfolio Overview](https://jethroportfolio.vercel.app/): Primary studio landing page highlighting flagship systems, approach, and milestones.
+- [Selected Systems](https://jethroportfolio.vercel.app/home-main): Systems-first overview covering tech stack, security record, and featured builds.
+- [All Works & Case Studies](https://jethroportfolio.vercel.app/works): Filterable catalog of 23 shipped projects across AI & Models, Full-Stack Web, Developer Tools, Security & Testing, and Systems & Native.
+- [About, Security & Resume](https://jethroportfolio.vercel.app/about): Full biography, HackerOne/Bugcrowd disclosures, Hugging Face models, Lincoln University lecturing record, athletics leadership, experience, education, and FAQs.
+- [Contact](https://jethroportfolio.vercel.app/contact): Direct project inquiry form, email, phone/WhatsApp, and social channels.
+- [Complete LLM Dossier](https://jethroportfolio.vercel.app/llms-full.txt): Exhaustive structured Markdown summary of all projects, experience, metrics, and FAQs.
+
+## Flagship Projects
+
+- [WITTY Fintech & WIZZY AI](https://jethroportfolio.vercel.app/works/witty-fintech-wizzy-ai): Multi-currency fintech, crypto, USDC payment, arbitrage, Go microservices, dual-provider KYC sync, and Python liveness verification.
+- [Moxie Learn & Moxie Models](https://jethroportfolio.vercel.app/works/moxie-learn): Open-weight Qwen3-14B and Qwen2.5-Coder-7B fine-tuned models on Hugging Face paired with Next.js study workspace.
+- [Prompt Dock](https://jethroportfolio.vercel.app/works/prompt-dock): Local-first AI prompt workspace with PostgreSQL persistence and configurable NVIDIA/Groq provider fallback.
+- [GOO CLI](https://jethroportfolio.vercel.app/works/goo-cli): Terminal-first agentic AI coding assistant in Go with HTTP and stdio MCP, SQLite memory, and bounded goroutines.
+- [HauntView](https://jethroportfolio.vercel.app/works/hauntview): Deterministic Playwright web verification engine executing 25 fault, WCAG contrast, and visual regression checks with MCP support.
+- [Sayn Programming Language](https://jethroportfolio.vercel.app/works/sayn-lang): Instruction-first, AI-native systems programming language implemented in Rust.
+- [Dev Marketplace](https://jethroportfolio.vercel.app/works/dev-marketplace): One-command CLI registry shipping 216+ agent skills and LSP integrations via npx dev-marketplace.
+- [Zyrk Package Manager](https://jethroportfolio.vercel.app/works/zyrk): Content-addressable Node.js package manager in TypeScript with Vitest verification suites.
+
+## Open-Weight AI Models (Hugging Face)
+
+- [Moxie 0.2 (14B T4 Preview)](https://huggingface.co/KingJet999/Moxie0.2-14B-T4-preview): Apache-2.0 fine-tune on Qwen3-14B, 260 monthly downloads (as of Dec 2, 2026), 91/117 internal eval score, GGUF & Ollama ready.
+- [Moxie 0.1 (7B Coder Fine-Tune)](https://huggingface.co/KingJet999/Moxie0.1): Fine-tuned from Qwen2.5-Coder-7B-Instruct, 50 total downloads (as of Dec 2, 2026).
+
+## Verified Security Disclosures
+
+- **Mercado Libre (HackerOne)**: 2 Critical vulnerabilities accepted.
+- **Arc.io (Bugcrowd)**: 1 Critical and 1 Medium vulnerability accepted.
+- **PayPal (HackerOne)**: 1 Medium vulnerability accepted.
+- **Supabase (HackerOne & Bugcrowd)**: 1 Medium and 2 Low vulnerabilities accepted.
+
+## Resume & Profiles
+
+- [Updated CV (PDF)](https://jethroportfolio.vercel.app/King-Jethro-Jerry-CV-Updated.pdf)
+- [GitHub (@kingjethro999)](https://github.com/kingjethro999)
+- [Hugging Face (KingJet999)](https://huggingface.co/KingJet999)
+- [LinkedIn](https://www.linkedin.com/in/king-jethro-jerry/)
+- [X (Twitter)](https://x.com/IamKingJethro)

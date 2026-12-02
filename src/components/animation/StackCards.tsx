@@ -32,7 +32,9 @@ export default function StackCards({
   useLayoutEffect(() => {
     const container = containerRef.current;
     const offsetEl = offsetRef.current;
-    const items = itemsRef.current.filter((el): el is HTMLDivElement => el !== null);
+    const items = itemsRef.current.filter(
+      (el): el is HTMLDivElement => el !== null,
+    );
     if (!container || items.length === 0) return;
 
     let tl: gsap.core.Timeline | null = null;
@@ -42,7 +44,8 @@ export default function StackCards({
       ScrollTrigger.saveStyles(items);
       gsap.set(items, { clearProps: "transform" });
       const first = items[0];
-      const itemHeight = first.getBoundingClientRect().height || first.offsetHeight;
+      const itemHeight =
+        first.getBoundingClientRect().height || first.offsetHeight;
 
       tl = gsap.timeline({ defaults: { ease: "none" } });
       items.forEach((item, index) => {

@@ -6,12 +6,18 @@ import { notFound } from "next/navigation";
 import AnimatedButton from "@/components/animation/AnimatedButton";
 import RevealText from "@/components/animation/RevealText";
 import Footer2 from "@/components/footers/Footer2";
+import JsonLd from "@/components/seo/JsonLd";
 import {
   PROFILE,
   PROJECTS,
   getAdjacentProjects,
   getProjectBySlug,
 } from "@/data/portfolio";
+import {
+  buildBreadcrumbJsonLd,
+  buildPageMetadata,
+  buildProjectJsonLd,
+} from "@/lib/seo";
 
 export function generateStaticParams() {
   return PROJECTS.map((project) => ({ id: project.slug }));
@@ -25,12 +31,23 @@ export async function generateMetadata({
   const { id } = await params;
   const project = getProjectBySlug(id);
   if (!project) {
-    return { title: "Project Not Found | King Jethro" };
+    return {
+      title: "Project Not Found",
+      robots: { index: false, follow: true },
+    };
   }
-  return {
-    title: `${project.title} | Works | King Jethro`,
+  const ogImage =
+    project.image && !project.image.endsWith(".svg")
+      ? project.image
+      : "/opengraph-image";
+  return buildPageMetadata({
+    title: `${project.title} — ${project.category}`,
     description: project.summary || project.description,
-  };
+    path: `/works/${project.slug}`,
+    keywords: [project.title, project.category, ...project.tags],
+    image: ogImage,
+    type: "article",
+  });
 }
 
 export default async function ProjectDetailPage({
@@ -50,7 +67,18 @@ export default async function ProjectDetailPage({
 
   return (
     <>
-      <main id="mxd-page-content" className="mxd-page-content inner-page-content">
+      <JsonLd
+        data={buildBreadcrumbJsonLd([
+          { name: "Home", path: "/" },
+          { name: "Works", path: "/works" },
+          { name: project.title, path: `/works/${project.slug}` },
+        ])}
+      />
+      <JsonLd data={buildProjectJsonLd(project)} />
+      <main
+        id="mxd-page-content"
+        className="mxd-page-content inner-page-content"
+      >
         {/* Project Headline */}
         <div className="mxd-section mxd-section-inner-headline padding-headline-pre-block">
           <div className="mxd-container grid-container">
@@ -157,9 +185,9 @@ export default async function ProjectDetailPage({
                     alt={project.title}
                     fill
                     sizes="(max-width: 1200px) 100vw, 1280px"
+                    className={isSvg ? "kj-case-hero__svg" : undefined}
                     style={{
                       objectFit: isSvg ? "contain" : "cover",
-                      padding: isSvg ? "5rem" : 0,
                       backgroundColor: isSvg ? "#111216" : undefined,
                     }}
                   />
@@ -173,7 +201,7 @@ export default async function ProjectDetailPage({
                       alignItems: "center",
                       justifyContent: "center",
                       gap: "1.2rem",
-                      padding: "3rem",
+                      padding: "2.4rem",
                       background:
                         "radial-gradient(circle at 25% 25%, #232a27 0%, #101412 72%)",
                     }}
@@ -181,16 +209,20 @@ export default async function ProjectDetailPage({
                     <span
                       style={{
                         fontFamily: "var(--_font-accent)",
-                        fontSize: "clamp(3.6rem, 7vw, 7.6rem)",
+                        fontSize: "clamp(2.8rem, 7vw, 7.2rem)",
                         fontWeight: 700,
                         letterSpacing: "-0.04em",
                         color: "#fafbf8",
                         textAlign: "center",
+                        overflowWrap: "anywhere",
                       }}
                     >
                       {project.monogram || project.title}
                     </span>
-                    <span className="tag tag-default tag-permanent">
+                    <span
+                      className="tag tag-default tag-permanent"
+                      style={{ whiteSpace: "normal", textAlign: "center", height: "auto", padding: "0.5rem 1.4rem" }}
+                    >
                       {project.role} | {project.year}
                     </span>
                   </div>
@@ -201,7 +233,10 @@ export default async function ProjectDetailPage({
             <div className="mxd-block" style={{ marginTop: "3.2rem" }}>
               <div className="kj-case-metrics">
                 <div className="kj-case-metric">
-                  <p className="t-small t-muted" style={{ marginBottom: "0.4rem" }}>
+                  <p
+                    className="t-small t-muted"
+                    style={{ marginBottom: "0.4rem" }}
+                  >
                     Role
                   </p>
                   <p className="t-medium t-bright" style={{ fontWeight: 600 }}>
@@ -209,7 +244,10 @@ export default async function ProjectDetailPage({
                   </p>
                 </div>
                 <div className="kj-case-metric">
-                  <p className="t-small t-muted" style={{ marginBottom: "0.4rem" }}>
+                  <p
+                    className="t-small t-muted"
+                    style={{ marginBottom: "0.4rem" }}
+                  >
                     Timeline
                   </p>
                   <p className="t-medium t-bright" style={{ fontWeight: 600 }}>
@@ -217,7 +255,10 @@ export default async function ProjectDetailPage({
                   </p>
                 </div>
                 <div className="kj-case-metric">
-                  <p className="t-small t-muted" style={{ marginBottom: "0.4rem" }}>
+                  <p
+                    className="t-small t-muted"
+                    style={{ marginBottom: "0.4rem" }}
+                  >
                     Category
                   </p>
                   <p className="t-medium t-bright" style={{ fontWeight: 600 }}>
@@ -225,7 +266,10 @@ export default async function ProjectDetailPage({
                   </p>
                 </div>
                 <div className="kj-case-metric">
-                  <p className="t-small t-muted" style={{ marginBottom: "0.4rem" }}>
+                  <p
+                    className="t-small t-muted"
+                    style={{ marginBottom: "0.4rem" }}
+                  >
                     Status
                   </p>
                   <p className="t-medium t-bright" style={{ fontWeight: 600 }}>
@@ -235,14 +279,20 @@ export default async function ProjectDetailPage({
               </div>
 
               {project.metrics && project.metrics.length > 0 ? (
-                <div className="kj-case-metrics" style={{ marginTop: "1.6rem" }}>
+                <div
+                  className="kj-case-metrics"
+                  style={{ marginTop: "1.6rem" }}
+                >
                   {project.metrics.map((metric) => (
                     <div
                       key={metric.label}
                       className="kj-case-metric"
                       style={{ borderColor: "var(--accent)" }}
                     >
-                      <p className="t-small t-muted" style={{ marginBottom: "0.4rem" }}>
+                      <p
+                        className="t-small t-muted"
+                        style={{ marginBottom: "0.4rem" }}
+                      >
                         {metric.label}
                       </p>
                       <p
@@ -276,7 +326,9 @@ export default async function ProjectDetailPage({
                         <p className="mxd-res-list__source">Project Scope</p>
                       </div>
                       <div className="mxd-res-list__descr">
-                        <p className="t-medium t-bright">{project.description}</p>
+                        <p className="t-medium t-bright">
+                          {project.description}
+                        </p>
                       </div>
                     </div>
                     <div className="mxd-res-list__year">
@@ -292,7 +344,9 @@ export default async function ProjectDetailPage({
                     <div className="mxd-res-list__data">
                       <div className="mxd-res-list__title">
                         <h4>Problem &amp; Context</h4>
-                        <p className="mxd-res-list__source">Why It Was Needed</p>
+                        <p className="mxd-res-list__source">
+                          Why It Was Needed
+                        </p>
                       </div>
                       <div className="mxd-res-list__descr">
                         <p className="t-small">{project.problem}</p>
@@ -333,16 +387,28 @@ export default async function ProjectDetailPage({
                         <p className="mxd-res-list__source">System Breakdown</p>
                       </div>
                       <div className="mxd-res-list__descr">
-                        <ul className="kj-case-list" style={{ marginBottom: "2rem" }}>
+                        <ul
+                          className="kj-case-list"
+                          style={{ marginBottom: "2rem" }}
+                        >
                           {project.architecture.map((line) => (
                             <li key={line}>
                               <p className="t-small">{line}</p>
                             </li>
                           ))}
                         </ul>
-                        <div style={{ display: "flex", flexWrap: "wrap", gap: "0.65rem" }}>
+                        <div
+                          style={{
+                            display: "flex",
+                            flexWrap: "wrap",
+                            gap: "0.65rem",
+                          }}
+                        >
                           {project.tags.map((tag) => (
-                            <span key={tag} className="tag tag-default tag-outline">
+                            <span
+                              key={tag}
+                              className="tag tag-default tag-outline"
+                            >
                               {tag}
                             </span>
                           ))}
@@ -400,7 +466,10 @@ export default async function ProjectDetailPage({
                       rel="noreferrer"
                     >
                       <h6 className="mxd-links-lines__title">
-                        Live Deployment <span className="t-small t-muted">· {project.liveUrl}</span>
+                        Live Deployment{" "}
+                        <span className="t-small t-muted">
+                          · {project.liveUrl}
+                        </span>
                       </h6>
                       <div className="mxd-links-lines__icon">
                         <i className="ph ph-arrow-up-right" />
@@ -419,7 +488,10 @@ export default async function ProjectDetailPage({
                       rel="noreferrer"
                     >
                       <h6 className="mxd-links-lines__title">
-                        GitHub Repository <span className="t-small t-muted">· {project.repoUrl}</span>
+                        GitHub Repository{" "}
+                        <span className="t-small t-muted">
+                          · {project.repoUrl}
+                        </span>
                       </h6>
                       <div className="mxd-links-lines__icon">
                         <i className="ph ph-arrow-up-right" />
@@ -437,7 +509,10 @@ export default async function ProjectDetailPage({
                     rel="noreferrer"
                   >
                     <h6 className="mxd-links-lines__title">
-                      Updated Resume (PDF) <span className="t-small t-muted">· Full CV &amp; Roles</span>
+                      Updated Resume (PDF){" "}
+                      <span className="t-small t-muted">
+                        · Full CV &amp; Roles
+                      </span>
                     </h6>
                     <div className="mxd-links-lines__icon">
                       <i className="ph ph-arrow-up-right" />
@@ -455,11 +530,17 @@ export default async function ProjectDetailPage({
           <div className="mxd-container grid-container">
             <div className="mxd-block">
               <div className="kj-case-nav">
-                <Link href={`/works/${prev.slug}`} className="kj-case-nav__card">
+                <Link
+                  href={`/works/${prev.slug}`}
+                  className="kj-case-nav__card"
+                >
                   <span className="t-small t-muted">Previous Project</span>
                   <span
                     className="t-large t-bright"
-                    style={{ fontFamily: "var(--_font-accent)", fontWeight: 600 }}
+                    style={{
+                      fontFamily: "var(--_font-accent)",
+                      fontWeight: 600,
+                    }}
                   >
                     {prev.title}
                   </span>
@@ -467,13 +548,15 @@ export default async function ProjectDetailPage({
                 </Link>
                 <Link
                   href={`/works/${next.slug}`}
-                  className="kj-case-nav__card"
-                  style={{ textAlign: "right" }}
+                  className="kj-case-nav__card kj-case-nav__card--next"
                 >
                   <span className="t-small t-muted">Next Project</span>
                   <span
                     className="t-large t-bright"
-                    style={{ fontFamily: "var(--_font-accent)", fontWeight: 600 }}
+                    style={{
+                      fontFamily: "var(--_font-accent)",
+                      fontWeight: 600,
+                    }}
                   >
                     {next.title}
                   </span>
@@ -493,7 +576,10 @@ export default async function ProjectDetailPage({
                   <div className="mxd-promo__bg" />
                   <div className="mxd-promo__content">
                     <p className="mxd-promo__title anim-uni-in-up">
-                      <RevealText as="span" className="mxd-promo__caption reveal-type">
+                      <RevealText
+                        as="span"
+                        className="mxd-promo__caption reveal-type"
+                      >
                         {"Need an engineer for your team?"}
                       </RevealText>
                     </p>

@@ -53,7 +53,9 @@ export default function ContactForm() {
       reset();
       toast.success("Message sent. Thanks for reaching out.");
     } catch {
-      toast.error("Submission failed. Please email jethrojerrybj@gmail.com directly.");
+      toast.error(
+        "Submission failed. Please email jethrojerrybj@gmail.com directly.",
+      );
     } finally {
       setSubmitting(false);
     }
@@ -75,32 +77,80 @@ export default function ContactForm() {
                           <i className="ph-fill ph-check-circle reply__icon" />
                           <p className="reply__title">Sent</p>
                           <span className="reply__text">
-                            Thanks for your message. I will reply as soon as possible.
+                            Thanks for your message. I will reply as soon as
+                            possible.
                           </span>
                         </div>
-                        <form className="form contact-form" id="contact-form" onSubmit={handleSubmit(onSubmit)}>
-                          <input type="hidden" name="project_name" defaultValue="King Jethro Portfolio" />
-                          <input type="hidden" name="admin_email" defaultValue="jethrojerrybj@gmail.com" />
-                          <input type="hidden" name="form_subject" defaultValue="Portfolio Contact Message" />
+                        <form
+                          className="form contact-form"
+                          id="contact-form"
+                          onSubmit={handleSubmit(onSubmit)}
+                        >
+                          <input
+                            type="hidden"
+                            name="project_name"
+                            defaultValue="King Jethro Portfolio"
+                          />
+                          <input
+                            type="hidden"
+                            name="admin_email"
+                            defaultValue="jethrojerrybj@gmail.com"
+                          />
+                          <input
+                            type="hidden"
+                            name="form_subject"
+                            defaultValue="Portfolio Contact Message"
+                          />
                           <div className="container-fluid p-0">
                             <div className="row gx-0">
                               <div className="col-12 col-md-6 mxd-grid-item anim-uni-in-up">
-                                <input type="text" placeholder="Your name*" {...register("Name")} />
-                                {errors.Name && <p className="error-message">{errors.Name.message}</p>}
+                                <input
+                                  type="text"
+                                  placeholder="Your name*"
+                                  {...register("Name")}
+                                />
+                                {errors.Name && (
+                                  <p className="error-message">
+                                    {errors.Name.message}
+                                  </p>
+                                )}
                               </div>
                               <div className="col-12 col-md-6 mxd-grid-item anim-uni-in-up">
-                                <input type="text" placeholder="Company / Project" {...register("Company")} />
+                                <input
+                                  type="text"
+                                  placeholder="Company / Project"
+                                  {...register("Company")}
+                                />
                               </div>
                               <div className="col-12 col-md-6 mxd-grid-item anim-uni-in-up">
-                                <input type="email" placeholder="Email*" {...register("E-mail")} />
-                                {errors["E-mail"] && <p className="error-message">{errors["E-mail"].message}</p>}
+                                <input
+                                  type="email"
+                                  placeholder="Email*"
+                                  {...register("E-mail")}
+                                />
+                                {errors["E-mail"] && (
+                                  <p className="error-message">
+                                    {errors["E-mail"].message}
+                                  </p>
+                                )}
                               </div>
                               <div className="col-12 col-md-6 mxd-grid-item anim-uni-in-up">
-                                <input type="tel" placeholder="Phone / WhatsApp" {...register("Phone")} />
+                                <input
+                                  type="tel"
+                                  placeholder="Phone / WhatsApp"
+                                  {...register("Phone")}
+                                />
                               </div>
                               <div className="col-12 mxd-grid-item anim-uni-in-up">
-                                <textarea placeholder="A few words about your project*" {...register("Message")} />
-                                {errors.Message && <p className="error-message">{errors.Message.message}</p>}
+                                <textarea
+                                  placeholder="A few words about your project*"
+                                  {...register("Message")}
+                                />
+                                {errors.Message && (
+                                  <p className="error-message">
+                                    {errors.Message.message}
+                                  </p>
+                                )}
                               </div>
                               <div className="col-12 mxd-grid-item anim-uni-in-up">
                                 <AnimatedButton

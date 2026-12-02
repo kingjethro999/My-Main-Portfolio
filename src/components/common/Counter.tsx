@@ -38,7 +38,7 @@ export default function Counter({ parentClass, min = 0, max }: CounterProps) {
         root: null,
         rootMargin: "0px",
         threshold: 0.5,
-      }
+      },
     );
 
     if (target) observer.observe(target);

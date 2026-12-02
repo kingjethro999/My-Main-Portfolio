@@ -28,7 +28,11 @@ export default function AnimatedButton({
   ...rest
 }: AnimatedButtonProps) {
   const isInternalLink = Boolean(href && href.startsWith("/") && !target);
-  const Component: React.ElementType = href ? (isInternalLink ? Link : "a") : as || "div";
+  const Component: React.ElementType = href
+    ? isInternalLink
+      ? Link
+      : "a"
+    : as || "div";
 
   const [isPlaying, setIsPlaying] = useState(false);
   const [mounted, setMounted] = useState(false);
@@ -40,14 +44,14 @@ export default function AnimatedButton({
           {char.trim() === "" ? "\u00a0" : char}
         </span>
       )),
-    [text]
+    [text],
   );
 
   useEffect(() => {
     setMounted(true);
   }, []);
 
-  const externalRel = target === "_blank" ? rel ?? "noreferrer" : rel;
+  const externalRel = target === "_blank" ? (rel ?? "noreferrer") : rel;
 
   const linkProps: Record<string, unknown> = {
     className: `btn-anim ${className}`,
@@ -75,7 +79,11 @@ export default function AnimatedButton({
           <span className="btn-anim__block" style={{ display: "block" }}>
             {letters}
           </span>
-          <span className="btn-anim__block" style={{ display: "block" }} aria-hidden="true">
+          <span
+            className="btn-anim__block"
+            style={{ display: "block" }}
+            aria-hidden="true"
+          >
             {letters}
           </span>
         </span>
@@ -91,7 +99,11 @@ export default function AnimatedButton({
         <span className="btn-anim__block" style={{ display: "block" }}>
           {text}
         </span>
-        <span className="btn-anim__block" style={{ display: "block" }} aria-hidden="true">
+        <span
+          className="btn-anim__block"
+          style={{ display: "block" }}
+          aria-hidden="true"
+        >
           {text}
         </span>
       </span>

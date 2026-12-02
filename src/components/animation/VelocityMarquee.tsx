@@ -27,7 +27,10 @@ export default function VelocityMarquee({
 }: VelocityMarqueeProps) {
   const containerRef = useRef<HTMLDivElement>(null);
   const trackRef = useRef<HTMLDivElement>(null);
-  const xTarget = useMemo(() => (direction === "left" ? "-=50%" : "+=50%"), [direction]);
+  const xTarget = useMemo(
+    () => (direction === "left" ? "-=50%" : "+=50%"),
+    [direction],
+  );
 
   useLayoutEffect(() => {
     const container = containerRef.current;
@@ -52,7 +55,7 @@ export default function VelocityMarquee({
           ease: "none",
           repeat: -1,
         }),
-        0
+        0,
       );
 
       timeScaleTween = gsap.to(tl, {
@@ -92,11 +95,19 @@ export default function VelocityMarquee({
   }, [xTarget, direction, duration, minScale, maxScale, pauseOnHover]);
 
   return (
-    <div ref={containerRef} className={className} style={{ overflow: "hidden" }}>
+    <div
+      ref={containerRef}
+      className={className}
+      style={{ overflow: "hidden" }}
+    >
       <div
         ref={trackRef}
         className="marquee-flex"
-        style={{ display: "inline-flex", whiteSpace: "nowrap", willChange: "transform" }}
+        style={{
+          display: "inline-flex",
+          whiteSpace: "nowrap",
+          willChange: "transform",
+        }}
       >
         {children}
         {children}

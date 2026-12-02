@@ -16,8 +16,13 @@ export default function SubscribeForm() {
   return (
     <>
       {submitted ? (
-        <div className="form__reply subscription-ok" style={{ display: "block" }}>
-          <span className="reply__text">Subscribed. I will share major releases here.</span>
+        <div
+          className="form__reply subscription-ok"
+          style={{ display: "block" }}
+        >
+          <span className="reply__text">
+            Subscribed. I will share major releases here.
+          </span>
         </div>
       ) : null}
       <form className="form notify-form form-light" onSubmit={handleSubmit}>

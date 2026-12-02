@@ -34,30 +34,51 @@ function MobileMenu() {
   const hamburgerRef = useRef<HTMLAnchorElement>(null);
   const menuContainRef = useRef<HTMLDivElement>(null);
   const hamburgerBaseRef = useRef<HTMLDivElement>(null);
+  const menuTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const [submenuHeights, setSubmenuHeights] = useState<number[]>([]);
 
-  const toggleMenu = () => {
-    if (isMenuActive) {
-      setIsMenuActive(false);
-      setTimeout(() => {
+  const clearMenuTimer = () => {
+    if (menuTimerRef.current) {
+      clearTimeout(menuTimerRef.current);
+      menuTimerRef.current = null;
+    }
+  };
+
+  const closeMenu = (immediate = false) => {
+    clearMenuTimer();
+    setOpenSubmenu(-1);
+    setIsMenuActive(false);
+    if (immediate) {
+      setIsNavOpen(false);
+    } else {
+      menuTimerRef.current = setTimeout(() => {
         setIsNavOpen(false);
-      }, 800);
+      }, 300);
+    }
+  };
+
+  const toggleMenu = () => {
+    clearMenuTimer();
+    if (isMenuActive || isNavOpen) {
+      closeMenu(false);
     } else {
       setIsNavOpen(true);
-      setTimeout(() => {
+      menuTimerRef.current = setTimeout(() => {
         setIsMenuActive(true);
-      }, 600);
+      }, 260);
     }
   };
 
   useEffect(() => {
-    setSubmenuHeights(submenuRefs.current.map((el) => (el ? el.scrollHeight : 0)));
+    setSubmenuHeights(
+      submenuRefs.current.map((el) => (el ? el.scrollHeight : 0)),
+    );
+    return () => clearMenuTimer();
   }, []);
 
   useEffect(() => {
-    setOpenSubmenu(-1);
-    if (isMenuActive) {
-      toggleMenu();
+    if (isMenuActive || isNavOpen) {
+      closeMenu(true);
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [pathname]);
@@ -66,7 +87,7 @@ function MobileMenu() {
     if (!isMenuActive) return;
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === "Escape") {
-        toggleMenu();
+        closeMenu(false);
       }
     };
     window.addEventListener("keydown", onKeyDown);
@@ -84,7 +105,7 @@ function MobileMenu() {
       hamburgerRef.current.appendChild(base);
     }
     Flip.from(state, {
-      duration: 0.8,
+      duration: 0.45,
       ease: "power4.inOut",
     });
   }, [isNavOpen]);
@@ -92,13 +113,18 @@ function MobileMenu() {
   const items = menuData as MenuItem[];
 
   return (
-    <nav className={`mxd-nav__wrap ${isMenuActive ? "active_menu" : ""}`} data-lenis-prevent="">
+    <nav
+      className={`mxd-nav__wrap ${isMenuActive ? "active_menu" : ""}`}
+      data-lenis-prevent=""
+    >
       <div className="mxd-nav__contain loading__fade">
         <a
           href="#"
           role="button"
           aria-expanded={isMenuActive}
-          aria-label={isNavOpen ? "Close navigation menu" : "Open navigation menu"}
+          aria-label={
+            isNavOpen ? "Close navigation menu" : "Open navigation menu"
+          }
           onClick={(e) => {
             e.preventDefault();
             toggleMenu();
@@ -113,11 +139,18 @@ function MobileMenu() {
       </div>
 
       <div className={`mxd-menu__wrapper ${isMenuActive ? "active_menu" : ""}`}>
-        <div className="mxd-menu__base" />
+        <div
+          className="mxd-menu__base"
+          onClick={() => closeMenu(false)}
+          aria-hidden="true"
+        />
         <div className="mxd-menu__contain" ref={menuContainRef}>
           <div className="mxd-menu__inner">
             <div className="mxd-menu__left">
-              <p className="mxd-menu__caption fade-in-elm" style={{ transitionDelay: "0.4s" }}>
+              <p
+                className="mxd-menu__caption fade-in-elm"
+                style={{ transitionDelay: "0.4s" }}
+              >
                 Systems engineering,
                 <br />
                 open-weight AI &amp; offensive security
@@ -135,7 +168,11 @@ function MobileMenu() {
                           <>
                             <div
                               className="main-menu__toggle"
-                              onClick={() => setOpenSubmenu((prev) => (prev === idx ? -1 : idx))}
+                              onClick={() =>
+                                setOpenSubmenu((prev) =>
+                                  prev === idx ? -1 : idx,
+                                )
+                              }
                             >
                               <AnimatedButton
                                 text={item.title}
@@ -172,7 +209,12 @@ function MobileMenu() {
                                     sub.href === pathname ? "active" : ""
                                   }`}
                                 >
-                                  <Link href={sub.href}>{sub.label}</Link>
+                                  <Link
+                                    href={sub.href}
+                                    onClick={() => closeMenu(true)}
+                                  >
+                                    {sub.label}
+                                  </Link>
                                 </li>
                               ))}
                             </ul>
@@ -182,6 +224,7 @@ function MobileMenu() {
                             text={item.title}
                             className="main-menu__link btn btn-anim"
                             href={item.href}
+                            onClick={() => closeMenu(true)}
                           />
                         ) : null}
                       </li>
@@ -194,24 +237,38 @@ function MobileMenu() {
             <div className="mxd-menu__right">
               <div className="menu-promo">
                 <div className="menu-promo__content">
-                  <p className="menu-promo__caption fade-in-elm" style={{ transitionDelay: "0.4s" }}>
+                  <p
+                    className="menu-promo__caption fade-in-elm"
+                    style={{ transitionDelay: "0.4s" }}
+                  >
                     King Jethro
                     <br />
-                    Software engineering, open-weight models, and bug bounty research across Abuja and remote teams.
+                    Software engineering, open-weight models, and bug bounty
+                    research across Abuja and remote teams.
                   </p>
-                  <div className="menu-promo__video fade-in-up-elm" style={{ transitionDelay: "0.3s" }}>
+                  <div
+                    className="menu-promo__video fade-in-up-elm"
+                    style={{ transitionDelay: "0.3s" }}
+                  >
                     <img
                       className="radius-m"
                       src="/img/hero/05_hero-img.webp"
                       alt="Milled aluminum compute hardware composition"
-                      style={{ width: "100%", height: "auto", objectFit: "cover" }}
+                      style={{
+                        width: "100%",
+                        height: "auto",
+                        objectFit: "cover",
+                      }}
                     />
                   </div>
                 </div>
               </div>
             </div>
 
-            <div className="mxd-menu__data fade-in-up-elm" style={{ transitionDelay: "0.4s" }}>
+            <div
+              className="mxd-menu__data fade-in-up-elm"
+              style={{ transitionDelay: "0.4s" }}
+            >
               <p className="t-xsmall">
                 Engineered by{" "}
                 <a
@@ -268,9 +325,17 @@ function ThemeSwitcherButton() {
           role="switch"
           aria-label="light/dark mode"
           aria-checked={colorScheme === "dark"}
-          onClick={() => setColorScheme((prev) => (prev === "light" ? "dark" : "light"))}
+          onClick={() =>
+            setColorScheme((prev) => (prev === "light" ? "dark" : "light"))
+          }
         >
-          <i className={colorScheme === "dark" ? "ph-bold ph-sun-horizon" : "ph-bold ph-moon-stars "} />
+          <i
+            className={
+              colorScheme === "dark"
+                ? "ph-bold ph-sun-horizon"
+                : "ph-bold ph-moon-stars "
+            }
+          />
         </button>
       ) : (
         ""
@@ -380,7 +445,7 @@ function InitScroll() {
               start: "top 95%",
               toggleActions: "play none none reverse",
             },
-          }
+          },
         );
       });
 
@@ -400,7 +465,7 @@ function InitScroll() {
               end: "bottom 15%",
               toggleActions: "play none none reverse",
             },
-          }
+          },
         );
       });
 
@@ -420,7 +485,7 @@ function InitScroll() {
               end: "bottom 15%",
               toggleActions: "play none none reverse",
             },
-          }
+          },
         );
       });
 
@@ -440,7 +505,7 @@ function InitScroll() {
               end: "bottom 15%",
               toggleActions: "play none none reverse",
             },
-          }
+          },
         );
       });
 
@@ -457,7 +522,7 @@ function InitScroll() {
           .fromTo(
             el,
             { transform: "translate3d(0, -100%, 0)" },
-            { transform: "translate3d(0, 0, 0)" }
+            { transform: "translate3d(0, 0, 0)" },
           );
       });
 
@@ -474,7 +539,10 @@ function InitScroll() {
           .fromTo(
             el,
             { borderRadius: "200px", transform: "scale3d(0.94, 1, 1)" },
-            { borderRadius: rootStyles.getPropertyValue("--_radius-l"), transform: "scale3d(1, 1, 1)" }
+            {
+              borderRadius: rootStyles.getPropertyValue("--_radius-l"),
+              transform: "scale3d(1, 1, 1)",
+            },
           );
       });
 
@@ -491,13 +559,16 @@ function InitScroll() {
           .fromTo(
             el,
             { borderRadius: "200px", transform: "scale3d(1.14, 1, 1)" },
-            { borderRadius: rootStyles.getPropertyValue("--_radius-l"), transform: "scale3d(1, 1, 1)" }
+            {
+              borderRadius: rootStyles.getPropertyValue("--_radius-l"),
+              transform: "scale3d(1, 1, 1)",
+            },
           );
       });
 
       const batchAnimate = (
         selector: string,
-        opts: { batchMax: number; gridCols: number; delay?: number }
+        opts: { batchMax: number; gridCols: number; delay?: number },
       ) => {
         if (!document.querySelector(selector)) return;
         gsap.set(selector, { y: 50, opacity: 0 });
@@ -515,10 +586,17 @@ function InitScroll() {
               stagger: { each: 0.06, grid: [1, opts.gridCols] },
               overwrite: true,
             }),
-          onLeave: (batch) => gsap.set(batch, { opacity: 1, y: 0, overwrite: true }),
+          onLeave: (batch) =>
+            gsap.set(batch, { opacity: 1, y: 0, overwrite: true }),
           onEnterBack: (batch) =>
-            gsap.to(batch, { opacity: 1, y: 0, stagger: 0.06, overwrite: true }),
-          onLeaveBack: (batch) => gsap.set(batch, { opacity: 0, y: 50, overwrite: true }),
+            gsap.to(batch, {
+              opacity: 1,
+              y: 0,
+              stagger: 0.06,
+              overwrite: true,
+            }),
+          onLeaveBack: (batch) =>
+            gsap.set(batch, { opacity: 0, y: 50, overwrite: true }),
         });
       };
 
@@ -542,7 +620,7 @@ function InitScroll() {
             delay: 0.04,
             stagger: 0.04,
             clearProps: "transform",
-          }
+          },
         );
         gsap.to(fades, {
           duration: 0.35,
@@ -558,10 +636,17 @@ function InitScroll() {
       ScrollTrigger.getAll()
         .filter((trigger) => {
           const el = trigger.vars.trigger;
-          if (!el || typeof el === "string" || Array.isArray(el) || !("classList" in el)) {
+          if (
+            !el ||
+            typeof el === "string" ||
+            Array.isArray(el) ||
+            !("classList" in el)
+          ) {
             return false;
           }
-          return ANIM_CLASSES.some((cls) => (el as Element).classList.contains(cls));
+          return ANIM_CLASSES.some((cls) =>
+            (el as Element).classList.contains(cls),
+          );
         })
         .forEach((trigger) => trigger.kill());
       ScrollTrigger.clearScrollMemory();
@@ -719,7 +804,11 @@ function ScrollReset() {
   return null;
 }
 
-export default function ClientLayout({ children }: { children: React.ReactNode }) {
+export default function ClientLayout({
+  children,
+}: {
+  children: React.ReactNode;
+}) {
   return (
     <>
       <MobileMenu />

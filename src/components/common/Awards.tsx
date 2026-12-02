@@ -7,14 +7,23 @@ import RevealText from "@/components/animation/RevealText";
 import AnimatedButton from "@/components/animation/AnimatedButton";
 
 export default function Awards() {
-  const [hoverState, setHoverState] = useState<{ activeIndex: number | null; x: number }>({
+  const [hoverState, setHoverState] = useState<{
+    activeIndex: number | null;
+    x: number;
+  }>({
     activeIndex: null,
     x: 0,
   });
 
-  const handlePointer = (index: number, e: React.MouseEvent<HTMLAnchorElement>) => {
+  const handlePointer = (
+    index: number,
+    e: React.MouseEvent<HTMLAnchorElement>,
+  ) => {
     const rect = e.currentTarget.getBoundingClientRect();
-    const relX = Math.min(Math.max(e.clientX - rect.left, 180), Math.max(220, rect.width - 40));
+    const relX = Math.min(
+      Math.max(e.clientX - rect.left, 180),
+      Math.max(220, rect.width - 40),
+    );
     setHoverState({ activeIndex: index, x: relX });
   };
 
@@ -57,7 +66,8 @@ export default function Awards() {
         <div className="mxd-block">
           <div className="mxd-awards-list hover-reveal">
             {awardsData.map((award, index) => {
-              const isExternal = award.url.startsWith("http") || award.url.endsWith(".pdf");
+              const isExternal =
+                award.url.startsWith("http") || award.url.endsWith(".pdf");
               const isActive = hoverState.activeIndex === index;
               return (
                 <a

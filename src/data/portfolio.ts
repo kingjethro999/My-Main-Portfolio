@@ -37,6 +37,7 @@ export interface TechStackItem {
   name: string;
   icon: string;
   role: string;
+  invertOnDark?: boolean;
 }
 
 export interface TechStackGroup {
@@ -100,7 +101,8 @@ export const PROFILE = {
   name: "Jethro Oluwaseun Jerry",
   brand: "King Jethro",
   handle: "@kingjethro999",
-  tagline: "Full-stack systems, fintech, AI models, and security built cleanly.",
+  tagline:
+    "Full-stack systems, fintech, AI models, and security built cleanly.",
   role: "Full-Stack Engineer & CTO | AI, Fintech, React & Go",
   shortBio:
     "Full-stack engineer and technical lead building fintech systems, Go microservices, open-weight AI models, developer CLIs, and verified security disclosures.",
@@ -122,8 +124,14 @@ export const SOCIALS = [
   { name: "Hugging Face", href: "https://huggingface.co/KingJet999" },
   { name: "LinkedIn", href: "https://www.linkedin.com/in/king-jethro-jerry/" },
   { name: "X (Twitter)", href: "https://x.com/IamKingJethro" },
-  { name: "WhatsApp", href: "https://api.whatsapp.com/send?phone=+2349077249922" },
-  { name: "GitHub Sponsors", href: "https://github.com/sponsors/kingjethro999" },
+  {
+    name: "WhatsApp",
+    href: "https://api.whatsapp.com/send?phone=+2349077249922",
+  },
+  {
+    name: "GitHub Sponsors",
+    href: "https://github.com/sponsors/kingjethro999",
+  },
 ];
 
 export const HF_MODELS: HFModelItem[] = [
@@ -135,7 +143,12 @@ export const HF_MODELS: HFModelItem[] = [
     downloadsLabel: "260 monthly downloads (as of Dec 2, 2026)",
     summary:
       "14B parameter open-weight research model fine-tuned on Qwen3-14B under Apache-2.0, achieving 91/117 on a custom educational reasoning and synthesis evaluation suite with GGUF and Ollama artifacts.",
-    highlights: ["Qwen3-14B base", "91/117 internal eval", "GGUF & Ollama ready", "Apache-2.0"],
+    highlights: [
+      "Qwen3-14B base",
+      "91/117 internal eval",
+      "GGUF & Ollama ready",
+      "Apache-2.0",
+    ],
     url: "https://huggingface.co/KingJet999/Moxie0.2-14B-T4-preview",
   },
   {
@@ -146,7 +159,12 @@ export const HF_MODELS: HFModelItem[] = [
     downloadsLabel: "50 total downloads (as of Dec 2, 2026)",
     summary:
       "First public Moxie release fine-tuned from Qwen2.5-Coder-7B-Instruct for structured code explanation, curriculum guidance, and notebook study workflows.",
-    highlights: ["Qwen2.5-Coder-7B", "Curriculum & Code", "Open Weights", "Hugging Face"],
+    highlights: [
+      "Qwen2.5-Coder-7B",
+      "Curriculum & Code",
+      "Open Weights",
+      "Hugging Face",
+    ],
     url: "https://huggingface.co/KingJet999/Moxie0.1",
   },
 ];
@@ -160,7 +178,8 @@ export const BUG_BOUNTY_FINDINGS: BugBountyFindingItem[] = [
     mediumCount: 0,
     lowCount: 0,
     logo: "/img/bounty/mercadolibre.webp",
-    notes: "Two valid Critical-severity vulnerability reports submitted and accepted via HackerOne.",
+    notes:
+      "Two valid Critical-severity vulnerability reports submitted and accepted via HackerOne.",
   },
   {
     company: "Arc.io",
@@ -170,7 +189,8 @@ export const BUG_BOUNTY_FINDINGS: BugBountyFindingItem[] = [
     mediumCount: 1,
     lowCount: 0,
     logo: "/img/bounty/Arcio.webp",
-    notes: "Identified and responsibly disclosed one Critical and one Medium severity issue.",
+    notes:
+      "Identified and responsibly disclosed one Critical and one Medium severity issue.",
   },
   {
     company: "PayPal",
@@ -180,7 +200,8 @@ export const BUG_BOUNTY_FINDINGS: BugBountyFindingItem[] = [
     mediumCount: 1,
     lowCount: 0,
     logo: "/img/bounty/paypal.jpg",
-    notes: "Valid Medium-severity security finding accepted through PayPal bug bounty triage.",
+    notes:
+      "Valid Medium-severity security finding accepted through PayPal bug bounty triage.",
   },
   {
     company: "Supabase",
@@ -190,13 +211,15 @@ export const BUG_BOUNTY_FINDINGS: BugBountyFindingItem[] = [
     mediumCount: 1,
     lowCount: 2,
     logo: "/img/tech-icons/supabase.svg",
-    notes: "Three valid vulnerability disclosures accepted across infrastructure and API surfaces.",
+    notes:
+      "Three valid vulnerability disclosures accepted across infrastructure and API surfaces.",
   },
 ];
 
 export const TEACHING_STORY = {
   role: "Student Lecturer (2025-2026)",
-  institution: "Lincoln College of Science Management and Technology (University), Abuja",
+  institution:
+    "Lincoln College of Science Management and Technology (University), Abuja",
   period: "Nov 2025 - Jun 2026",
   studentsTaught: "70+",
   passRate: "88%",
@@ -212,31 +235,36 @@ export const ATHLETICS_AND_LEADERSHIP: AthleticsHighlightItem[] = [
     title: "Football Academy U-15 Captain & U-19 Finalist",
     period: "Nov 2022",
     roleOrOutcome: "Champions (U-15) & Runners-Up (U-19)",
-    stats: "7 assists and 1 goal in 3 games; converted the winning penalty in the 5-3 final shootout after a 1-1 draw. Also played up with the under-19 squad (2-1 final defeat).",
+    stats:
+      "7 assists and 1 goal in 3 games; converted the winning penalty in the 5-3 final shootout after a 1-1 draw. Also played up with the under-19 squad (2-1 final defeat).",
   },
   {
     title: "CSE Overall Inter-Departmental Sports Week Champion (2x)",
     period: "July 2024 & July 2025",
     roleOrOutcome: "Back-to-Back Overall Trophy Winner",
-    stats: "Helped Computer Software Engineering lift two consecutive overall Sports Week championships: football in July 2024, then sweeping both football and volleyball in July 2025.",
+    stats:
+      "Helped Computer Software Engineering lift two consecutive overall Sports Week championships: football in July 2024, then sweeping both football and volleyball in July 2025.",
   },
   {
     title: "Within-Department Semester Competition Winner (2x)",
     period: "2nd & 3rd Semesters",
     roleOrOutcome: "2x Class Champion",
-    stats: "Outplayed every other semester cohort twice running. Recorded 3 goals and 4 assists from centre back during the second-semester title run.",
+    stats:
+      "Outplayed every other semester cohort twice running. Recorded 3 goals and 4 assists from centre back during the second-semester title run.",
   },
   {
     title: "Abuja vs Keffi Cross-Campus Football Champion",
     period: "Inter-Campus",
     roleOrOutcome: "Starting Left Back (Winners)",
-    stats: "Anchored the left flank as starting left back for the Abuja campus side in our win over Keffi campus.",
+    stats:
+      "Anchored the left flank as starting left back for the Abuja campus side in our win over Keffi campus.",
   },
   {
     title: "College Bloodstrike Mobile Esports Tournament",
     period: "Sports Week",
     roleOrOutcome: "Runner-Up (2nd Place)",
-    stats: "Finished runner-up in college mobile competition, adding key points toward Computer Software Engineering's overall Sports Week title.",
+    stats:
+      "Finished runner-up in college mobile competition, adding key points toward Computer Software Engineering's overall Sports Week title.",
   },
 ];
 
@@ -311,7 +339,10 @@ export const PROJECTS: ProjectItem[] = [
     ],
     liveUrl: "https://huggingface.co/KingJet999/Moxie0.2-14B-T4-preview",
     repoUrl: "https://github.com/kingjethro999/moxielearn",
-    secondaryUrl: { label: "Moxie 0.1 on HF", href: "https://huggingface.co/KingJet999/Moxie0.1" },
+    secondaryUrl: {
+      label: "Moxie 0.1 on HF",
+      href: "https://huggingface.co/KingJet999/Moxie0.1",
+    },
     featured: true,
   },
   {
@@ -326,7 +357,14 @@ export const PROJECTS: ProjectItem[] = [
       "Local-first AI prompt workspace supporting NVIDIA and Groq providers with configurable fallback, token validation, and isolated user API key handling.",
     summary:
       "Full-stack Next.js and PostgreSQL prompt library and multi-provider workspace with configurable NVIDIA/Groq fallback and strict API key isolation.",
-    tags: ["Next.js", "TypeScript", "PostgreSQL", "NVIDIA", "Groq", "Gemini API"],
+    tags: [
+      "Next.js",
+      "TypeScript",
+      "PostgreSQL",
+      "NVIDIA",
+      "Groq",
+      "Gemini API",
+    ],
     problem:
       "Developers iterating across prompts lose track of revisions, hit single-provider rate limits, and risk leaking user-supplied keys across shared server state.",
     solution:
@@ -965,7 +1003,10 @@ export function getProjectBySlug(slug: string): ProjectItem | undefined {
   return PROJECTS.find((p) => p.slug === slug);
 }
 
-export function getAdjacentProjects(slug: string): { prev: ProjectItem; next: ProjectItem } {
+export function getAdjacentProjects(slug: string): {
+  prev: ProjectItem;
+  next: ProjectItem;
+} {
   const index = PROJECTS.findIndex((p) => p.slug === slug);
   if (index === -1) {
     return { prev: PROJECTS[PROJECTS.length - 1], next: PROJECTS[0] };
@@ -976,141 +1017,452 @@ export function getAdjacentProjects(slug: string): { prev: ProjectItem; next: Pr
 }
 
 export const MORE_DEPLOYMENTS = [
-  { name: "unixsr Docs & Site", url: "https://unix-gules.vercel.app", tag: "HTTP Client" },
+  {
+    name: "unixsr Docs & Site",
+    url: "https://unix-gules.vercel.app",
+    tag: "HTTP Client",
+  },
   { name: "The Mines", url: "https://www.themines.space", tag: "Web Platform" },
-  { name: "AttendScan", url: "https://attend-scan-three.vercel.app", tag: "QR Attendance" },
-  { name: "LincolnScan", url: "https://lincolnscan.vercel.app", tag: "Campus Utility" },
+  {
+    name: "AttendScan",
+    url: "https://attend-scan-three.vercel.app",
+    tag: "QR Attendance",
+  },
+  {
+    name: "LincolnScan",
+    url: "https://lincolnscan.vercel.app",
+    tag: "Campus Utility",
+  },
   { name: "Latestx", url: "https://latestx.vercel.app", tag: "Web App" },
   { name: "StreamHub", url: "https://thestreamhub.vercel.app", tag: "Media" },
-  { name: "MaskedVoice", url: "https://maskedvoice.vercel.app", tag: "Audio Tool" },
-  { name: "web-ball", url: "https://github.com/kingjethro999/web-ball", tag: "Interactive" },
-  { name: "Favour Studio", url: "https://favourstudio.vercel.app", tag: "Studio Site" },
-  { name: "Mide Fashion", url: "https://midefashion.vercel.app", tag: "Commerce" },
+  {
+    name: "MaskedVoice",
+    url: "https://maskedvoice.vercel.app",
+    tag: "Audio Tool",
+  },
+  {
+    name: "web-ball",
+    url: "https://github.com/kingjethro999/web-ball",
+    tag: "Interactive",
+  },
+  {
+    name: "Favour Studio",
+    url: "https://favourstudio.vercel.app",
+    tag: "Studio Site",
+  },
+  {
+    name: "Mide Fashion",
+    url: "https://midefashion.vercel.app",
+    tag: "Commerce",
+  },
   { name: "7Corp", url: "https://7corp.vercel.app", tag: "Web App" },
   { name: "Weytin", url: "https://weytin.vercel.app", tag: "Web App" },
 ];
 
 export const TECH_STACK: TechStackItem[] = [
-  { name: "TypeScript", icon: "/img/tech-icons/ts.png", role: "Full-Stack & Tooling" },
-  { name: "JavaScript", icon: "/img/tech-icons/javascript.svg", role: "Web & Node Runtimes" },
-  { name: "Go (Golang)", icon: "/img/tech-icons/go.svg", role: "Microservices & CLIs" },
-  { name: "Rust", icon: "/img/tech-icons/rust.svg", role: "Compilers & Systems" },
-  { name: "Python", icon: "/img/tech-icons/python.svg", role: "AI, FastAPI & Liveness" },
-  { name: "React", icon: "/img/tech-icons/react.svg", role: "UI Systems & Lecturing" },
-  { name: "Next.js", icon: "/img/tech-icons/nextjs.svg", role: "App Router & SSR" },
-  { name: "React Native", icon: "/img/tech-icons/reactnative.svg", role: "Cross-Platform Mobile" },
-  { name: "Expo", icon: "/img/tech-icons/expo.svg", role: "Mobile Toolchains" },
-  { name: "Node.js", icon: "/img/tech-icons/nodejs.svg", role: "APIs, CLIs & CAS" },
-  { name: "Express", icon: "/img/tech-icons/express.svg", role: "TypeScript Backends" },
-  { name: "FastAPI", icon: "/img/tech-icons/fastapi.svg", role: "Async Python APIs" },
-  { name: "Django", icon: "/img/tech-icons/django.svg", role: "Marketplace Backends" },
-  { name: "PHP", icon: "/img/tech-icons/php.png", role: "Campus Web Portals" },
-  { name: "Laravel", icon: "/img/tech-icons/laravel.png", role: "MVC Web Systems" },
-  { name: "Kotlin", icon: "/img/tech-icons/kotlin.svg", role: "Native Android (D.A.R.K)" },
-  { name: "PostgreSQL", icon: "/img/tech-icons/postgresql.svg", role: "Relational Core" },
-  { name: "MongoDB", icon: "/img/tech-icons/mongodb.png", role: "Mongoose & Schemas" },
-  { name: "SQLite", icon: "/img/tech-icons/sqlite.svg", role: "Embedded Memory" },
-  { name: "MySQL", icon: "/img/tech-icons/mysql.svg", role: "Academic Databases" },
-  { name: "Supabase", icon: "/img/tech-icons/supabase.svg", role: "Auth, RLS & Realtime" },
-  { name: "Firebase", icon: "/img/tech-icons/firebase.svg", role: "Realtime Sync" },
-  { name: "PyTorch", icon: "/img/tech-icons/pytorch.svg", role: "Open-Weight Fine-Tuning" },
-  { name: "MCP", icon: "/img/tech-icons/mcp.svg", role: "HTTP & stdio Agents" },
-  { name: "Gemini & Groq", icon: "/img/tech-icons/gemini.svg", role: "Inference & Fallbacks" },
-  { name: "Docker", icon: "/img/tech-icons/docker.svg", role: "Container Delivery" },
-  { name: "Kubernetes", icon: "/img/tech-icons/kubernetes.svg", role: "Cluster Orchestration" },
-  { name: "AWS", icon: "/img/tech-icons/aws.svg", role: "Cloud Services" },
-  { name: "Playwright", icon: "/img/tech-icons/playwright.svg", role: "Browser Verification" },
-  { name: "GitHub Actions", icon: "/img/tech-icons/github-actions.svg", role: "CI/CD & GoReleaser" },
-  { name: "Tailwind CSS", icon: "/img/tech-icons/tailwind.svg", role: "Responsive UI" },
-  { name: "GraphQL", icon: "/img/tech-icons/graphql.svg", role: "Typed API Schemas" },
-  { name: "Three.js", icon: "/img/tech-icons/threejs.svg", role: "WebGL Mesh Viewers" },
-  { name: "Git", icon: "/img/tech-icons/git.png", role: "Version Control" },
-  { name: "Figma", icon: "/img/tech-icons/figma.svg", role: "Design Systems & MCP" },
-  { name: "WordPress", icon: "/img/tech-icons/wordpress.svg", role: "Client CMS Sites" },
+  // Languages (12)
+  {
+    name: "TypeScript",
+    icon: "/img/tech-icons/official/typescript.svg",
+    role: "Full-Stack & CLI Tooling",
+  },
+  {
+    name: "JavaScript",
+    icon: "/img/tech-icons/official/javascript.svg",
+    role: "Web, Node & Extensions",
+  },
+  {
+    name: "Go (Golang)",
+    icon: "/img/tech-icons/official/go.svg",
+    role: "Fintech Services & GOO CLI",
+  },
+  {
+    name: "Rust",
+    icon: "/img/tech-icons/official/rust.svg",
+    role: "Sayn Compiler & Systems",
+    invertOnDark: true,
+  },
+  {
+    name: "Python",
+    icon: "/img/tech-icons/official/python.svg",
+    role: "PyTorch, FastAPI & Scrapers",
+  },
+  {
+    name: "PHP",
+    icon: "/img/tech-icons/official/php.svg",
+    role: "Academic & Web Portals",
+  },
+  {
+    name: "Kotlin",
+    icon: "/img/tech-icons/official/kotlin.svg",
+    role: "Native Android (D.A.R.K)",
+  },
+  {
+    name: "C#",
+    icon: "/img/tech-icons/official/csharp.svg",
+    role: "OmniAgent & Extensions",
+  },
+  {
+    name: "C++",
+    icon: "/img/tech-icons/official/cplusplus.svg",
+    role: "Systems & Native Modules",
+  },
+  {
+    name: "Java",
+    icon: "/img/tech-icons/official/java.svg",
+    role: "Hybrid & JVM Tooling",
+  },
+  {
+    name: "HTML5",
+    icon: "/img/tech-icons/official/html5.svg",
+    role: "Semantic Web Markup",
+  },
+  {
+    name: "CSS3",
+    icon: "/img/tech-icons/official/css3.svg",
+    role: "Responsive Layout Systems",
+  },
+
+  // Frontend, Mobile & 3D (12)
+  {
+    name: "React",
+    icon: "/img/tech-icons/official/react.svg",
+    role: "UI Systems & Lecturing",
+  },
+  {
+    name: "Next.js",
+    icon: "/img/tech-icons/official/nextjs.svg",
+    role: "App Router & SSR Apps",
+    invertOnDark: true,
+  },
+  {
+    name: "React Native",
+    icon: "/img/tech-icons/official/react.svg",
+    role: "Cross-Platform Mobile",
+  },
+  {
+    name: "Expo",
+    icon: "/img/tech-icons/official/expo.svg",
+    role: "Mobile Builds & Ignite DSL",
+    invertOnDark: true,
+  },
+  {
+    name: "Tailwind CSS",
+    icon: "/img/tech-icons/official/tailwindcss.svg",
+    role: "Design Tokens & UI",
+  },
+  {
+    name: "Three.js",
+    icon: "/img/tech-icons/official/threejs.svg",
+    role: "3d-viewre & WebGL Games",
+    invertOnDark: true,
+  },
+  {
+    name: "GSAP",
+    icon: "/img/tech-icons/official/gsap.svg",
+    role: "Scroll & Timeline Motion",
+  },
+  {
+    name: "Vite",
+    icon: "/img/tech-icons/official/vite.svg",
+    role: "Fast Web Bundling",
+  },
+  {
+    name: "Redux / Zustand",
+    icon: "/img/tech-icons/official/redux.svg",
+    role: "Client State Stores",
+  },
+  {
+    name: "React Router",
+    icon: "/img/tech-icons/official/reactrouter.svg",
+    role: "SPA Navigation",
+  },
+  {
+    name: "Chrome Extensions",
+    icon: "/img/tech-icons/official/chrome.svg",
+    role: "Manifest V3 Extensions",
+  },
+  {
+    name: "WordPress",
+    icon: "/img/tech-icons/official/wordpress.svg",
+    role: "Agency Client Sites",
+  },
+
+  // Backend, APIs & Agents (10)
+  {
+    name: "Node.js",
+    icon: "/img/tech-icons/official/nodejs.svg",
+    role: "CLIs, Zyrk & APIs",
+  },
+  {
+    name: "Express",
+    icon: "/img/tech-icons/official/express.svg",
+    role: "TypeScript API Backends",
+    invertOnDark: true,
+  },
+  {
+    name: "FastAPI",
+    icon: "/img/tech-icons/official/fastapi.svg",
+    role: "Alignify & AuraCut APIs",
+  },
+  {
+    name: "Django",
+    icon: "/img/tech-icons/official/django.svg",
+    role: "Campor Marketplace APIs",
+    invertOnDark: true,
+  },
+  {
+    name: "Laravel",
+    icon: "/img/tech-icons/official/laravel.svg",
+    role: "MVC Web Architecture",
+  },
+  {
+    name: "GraphQL",
+    icon: "/img/tech-icons/official/graphql.svg",
+    role: "Typed Query Schemas",
+  },
+  {
+    name: "MCP",
+    icon: "/img/tech-icons/official/mcp.svg",
+    role: "GOO, Figma & HauntView",
+    invertOnDark: true,
+  },
+  {
+    name: "Socket.io",
+    icon: "/img/tech-icons/official/socketio.svg",
+    role: "Real-Time WebSockets",
+    invertOnDark: true,
+  },
+  {
+    name: "Zod",
+    icon: "/img/tech-icons/official/zod.svg",
+    role: "Schema Validation",
+  },
+  {
+    name: "Electron",
+    icon: "/img/tech-icons/official/electron.svg",
+    role: "Offline Desktop Apps",
+  },
+
+  // Databases, ORMs & Storage (9)
+  {
+    name: "PostgreSQL",
+    icon: "/img/tech-icons/official/postgresql.svg",
+    role: "PromptDock, Moxie & Neon",
+  },
+  {
+    name: "Drizzle ORM",
+    icon: "/img/tech-icons/official/drizzle.svg",
+    role: "Type-Safe SQL (Moxie)",
+  },
+  {
+    name: "MongoDB",
+    icon: "/img/tech-icons/official/mongodb.svg",
+    role: "Campor & Aquilla DB",
+  },
+  {
+    name: "Mongoose",
+    icon: "/img/tech-icons/official/mongoose.svg",
+    role: "Typed Mongo Schemas",
+  },
+  {
+    name: "SQLite",
+    icon: "/img/tech-icons/official/sqlite.svg",
+    role: "GOO CLI Memory Store",
+  },
+  {
+    name: "MySQL",
+    icon: "/img/tech-icons/official/mysql.svg",
+    role: "Campus Admin Portals",
+  },
+  {
+    name: "Supabase",
+    icon: "/img/tech-icons/official/supabase.svg",
+    role: "Auth, RLS & Realtime",
+  },
+  {
+    name: "Firebase",
+    icon: "/img/tech-icons/official/firebase.svg",
+    role: "Dev Space Live Feeds",
+  },
+  {
+    name: "Cloudinary",
+    icon: "/img/tech-icons/official/cloudinary.svg",
+    role: "Media Storage & CDN",
+  },
+
+  // AI, Models & Cloud/DevOps/QA (13)
+  {
+    name: "PyTorch",
+    icon: "/img/tech-icons/official/pytorch.svg",
+    role: "Fine-Tuning & Accel_Sim",
+  },
+  {
+    name: "Hugging Face",
+    icon: "/img/tech-icons/official/huggingface.svg",
+    role: "Moxie0.1 & 0.2 Releases",
+  },
+  {
+    name: "Gemini AI",
+    icon: "/img/tech-icons/official/gemini.svg",
+    role: "PromptDock & VoxTalent",
+  },
+  {
+    name: "NVIDIA NIM",
+    icon: "/img/tech-icons/official/nvidia.svg",
+    role: "Inference & Fallbacks",
+  },
+  {
+    name: "Ollama",
+    icon: "/img/tech-icons/official/ollama.svg",
+    role: "Local GGUF Model Serving",
+    invertOnDark: true,
+  },
+  {
+    name: "Jupyter",
+    icon: "/img/tech-icons/official/jupyter.svg",
+    role: "Training & Eval Notebooks",
+  },
+  {
+    name: "Docker",
+    icon: "/img/tech-icons/official/docker.svg",
+    role: "Containerized Services",
+  },
+  {
+    name: "Kubernetes",
+    icon: "/img/tech-icons/official/kubernetes.svg",
+    role: "Workload Orchestration",
+  },
+  {
+    name: "AWS",
+    icon: "/img/tech-icons/official/aws.svg",
+    role: "Cloud Infrastructure",
+  },
+  {
+    name: "Vercel",
+    icon: "/img/tech-icons/official/vercel.svg",
+    role: "Production Deployments",
+    invertOnDark: true,
+  },
+  {
+    name: "GitHub Actions",
+    icon: "/img/tech-icons/official/github-actions.svg",
+    role: "CI/CD & GoReleaser",
+  },
+  {
+    name: "Playwright",
+    icon: "/img/tech-icons/official/playwright.svg",
+    role: "HauntView & wtt Audits",
+  },
+  {
+    name: "Vitest",
+    icon: "/img/tech-icons/official/vitest.svg",
+    role: "Zyrk Unit & Safety Tests",
+  },
 ];
 
 export const TECH_STACK_GROUPS: TechStackGroup[] = [
   {
-    category: "Backend, Systems & APIs",
-    summary: "Concurrent microservices, compilers, CLIs, and API architecture.",
+    category: "Languages",
+    summary: "Strongly typed systems, backend, mobile, and web languages.",
     items: [
+      "TypeScript",
+      "JavaScript",
       "Go (Golang)",
       "Rust",
       "Python",
-      "Node.js",
-      "Express",
-      "FastAPI",
-      "Django",
-      "PHP & Laravel",
-      "C# & C++",
-      "RESTful APIs",
-      "GraphQL",
-      "JSON-RPC",
-      "Microservices",
-      "Goroutines & Contexts",
+      "Kotlin",
+      "PHP",
+      "C#",
+      "C++",
+      "Java",
+      "HTML5 & CSS3",
+      "Bash",
     ],
   },
   {
     category: "Frontend, Mobile & 3D",
-    summary: "Responsive web platforms, native mobile apps, and 3D WebGL tools.",
+    summary:
+      "Responsive web interfaces, native mobile apps, and 3D WebGL viewports.",
     items: [
-      "TypeScript",
-      "JavaScript",
       "React.js",
       "Next.js (App Router)",
       "React Native",
-      "Expo",
-      "Kotlin (Android)",
+      "Expo & Ignite DSL",
       "Tailwind CSS",
-      "Three.js / WebGL",
-      "HTML5 & CSS3",
-      "Figma UI/UX",
+      "Three.js / React Three Fiber",
+      "GSAP & Lenis",
+      "Vite",
+      "Zustand & Redux",
+      "React Router",
+      "Chrome Extensions (MV3)",
       "WordPress",
     ],
   },
   {
-    category: "AI, Open Weights & Agents",
-    summary: "Model fine-tuning, inference routing, MCP servers, and vision.",
+    category: "Backend, Systems & APIs",
+    summary: "Concurrent microservices, package managers, compilers, and APIs.",
     items: [
-      "PyTorch",
-      "Hugging Face (Qwen3 / Qwen2.5)",
-      "GGUF & Ollama",
-      "Model Context Protocol (MCP)",
-      "NVIDIA NIM & Groq",
-      "Gemini API",
-      "Python Liveness Detection",
-      "ElevenLabs",
-      "WIZZY AI",
+      "Go Microservices",
+      "Node.js & Bun",
+      "Express",
+      "FastAPI",
+      "Django",
+      "Laravel",
+      "RESTful APIs",
+      "GraphQL",
+      "JSON-RPC & MCP",
+      "Socket.io",
+      "Zod Validation",
+      "Electron",
     ],
   },
   {
-    category: "Databases & Persistence",
-    summary: "Schema design, transactional storage, and real-time sync.",
+    category: "Databases, ORMs & Storage",
+    summary: "Relational, embedded, document, and real-time storage engines.",
     items: [
-      "PostgreSQL",
+      "PostgreSQL & Neon",
+      "Drizzle ORM",
       "MongoDB & Mongoose",
-      "SQLite",
+      "SQLite (better-sqlite3)",
       "MySQL",
       "Supabase (Postgres & RLS)",
-      "Firebase",
+      "Firebase & Firestore",
+      "Cloudinary",
       "Database Schema Design",
     ],
   },
   {
-    category: "DevOps, QA & AppSec",
-    summary: "Release automation, deterministic verification, and bug bounty research.",
+    category: "AI, Open Weights & Evaluation",
+    summary: "Open-weight model training, local inference, and agent tooling.",
     items: [
-      "Docker",
-      "Kubernetes",
-      "AWS / Cloud Services",
+      "PyTorch",
+      "Hugging Face (Qwen3 / Qwen2.5)",
+      "GGUF & Ollama",
+      "Jupyter Notebooks",
+      "Model Context Protocol (MCP)",
+      "NVIDIA NIM & Groq",
+      "Gemini API & OpenAI SDK",
+      "Python Liveness Detection",
+      "ElevenLabs & WIZZY AI",
+    ],
+  },
+  {
+    category: "DevOps, Testing & Security",
+    summary: "Release pipelines, automated verification, and offensive AppSec.",
+    items: [
+      "Docker & Kubernetes",
+      "AWS & Vercel",
       "GitHub Actions CI/CD",
       "GoReleaser",
-      "Git",
-      "Playwright (HauntView)",
-      "Vitest",
+      "Turborepo & pnpm",
+      "Linux & Git",
+      "Playwright & Axe-Core WCAG",
+      "Vitest & Jest",
+      "ESLint & Prettier",
       "HackerOne & Bugcrowd",
-      "WCAG Audits",
-      "Professional Scrum (PSM I)",
+      "AES-256-GCM & AppSec",
+      "Figma & PSM I Scrum",
     ],
   },
 ];
@@ -1140,7 +1492,8 @@ export const EXPERIENCE: ExperienceItem[] = [
   },
   {
     title: "Student Lecturer - React.js & React Native",
-    company: "Lincoln College of Science Management and Technology (University)",
+    company:
+      "Lincoln College of Science Management and Technology (University)",
     time: "Nov 2025 - Jun 2026",
     employment: "Abuja | Teaching",
     results: [
@@ -1222,7 +1575,11 @@ export const EDUCATION: EducationItem[] = [
 ];
 
 export const CERTIFICATIONS: CertificationItem[] = [
-  { cert: "Professional Scrum Master I (PSM I)", year: "2024", status: "Completed" },
+  {
+    cert: "Professional Scrum Master I (PSM I)",
+    year: "2024",
+    status: "Completed",
+  },
   { cert: "CMS Development with WordPress", year: "2021", status: "Completed" },
   { cert: "SEO Optimization Fundamentals", year: "2021", status: "Completed" },
 ];

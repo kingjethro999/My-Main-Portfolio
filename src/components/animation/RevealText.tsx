@@ -70,7 +70,11 @@ export default function RevealText({
 
   const Tag = (as || "span") as React.ElementType;
   return (
-    <Tag ref={ref} className={["reveal-type", className].filter(Boolean).join(" ")} {...rest}>
+    <Tag
+      ref={ref}
+      className={["reveal-type", className].filter(Boolean).join(" ")}
+      {...rest}
+    >
       {children}
     </Tag>
   );

@@ -10,7 +10,7 @@ interface VideoModalProps {
 
 function getEmbedUrl(src: string): string | null {
   const ytMatch = src.match(
-    /(?:youtu\.be\/|youtube(?:-nocookie)?\.com\/(?:embed\/|v\/|watch\?v=|shorts\/))([a-zA-Z0-9_-]{11})/
+    /(?:youtu\.be\/|youtube(?:-nocookie)?\.com\/(?:embed\/|v\/|watch\?v=|shorts\/))([a-zA-Z0-9_-]{11})/,
   );
   if (ytMatch) {
     return `https://www.youtube.com/embed/${ytMatch[1]}?autoplay=1`;
@@ -22,7 +22,11 @@ function getEmbedUrl(src: string): string | null {
   return null;
 }
 
-export default function VideoModal({ videoSrc, open, setOpen }: VideoModalProps) {
+export default function VideoModal({
+  videoSrc,
+  open,
+  setOpen,
+}: VideoModalProps) {
   useEffect(() => {
     if (open) {
       document.body.classList.add("videoModal__bodyOpen");

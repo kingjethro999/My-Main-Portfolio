@@ -18,7 +18,11 @@ export default function VideoModalButton({
 
   return (
     <>
-      <button type="button" onClick={() => setOpen(true)} className={buttonClassName}>
+      <button
+        type="button"
+        onClick={() => setOpen(true)}
+        className={buttonClassName}
+      >
         <i className={iconClassName} />
       </button>
       <VideoModal videoSrc={videoSrc} open={open} setOpen={setOpen} />

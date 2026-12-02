@@ -20,7 +20,9 @@ const CATEGORIES: Array<"All" | ProjectCategory> = [
 ];
 
 export default function WorksCatalog() {
-  const [activeCategory, setActiveCategory] = useState<"All" | ProjectCategory>("All");
+  const [activeCategory, setActiveCategory] = useState<"All" | ProjectCategory>(
+    "All",
+  );
 
   const filteredProjects = useMemo(() => {
     if (activeCategory === "All") return PROJECTS;
@@ -34,7 +36,12 @@ export default function WorksCatalog() {
           <div className="mxd-block">
             <div
               className="mxd-services-cards__tags"
-              style={{ marginBottom: "4rem", display: "flex", flexWrap: "wrap", gap: "1rem" }}
+              style={{
+                marginBottom: "4rem",
+                display: "flex",
+                flexWrap: "wrap",
+                gap: "1rem",
+              }}
             >
               {CATEGORIES.map((category) => {
                 const isSelected = activeCategory === category;
@@ -42,14 +49,19 @@ export default function WorksCatalog() {
                   <button
                     key={category}
                     type="button"
+                    aria-pressed={isSelected}
                     onClick={() => setActiveCategory(category)}
                     className={`tag tag-default ${
                       isSelected ? "tag-opposite" : "tag-outline"
                     }`}
                     style={{
                       cursor: "pointer",
-                      background: isSelected ? "var(--base-opp)" : "transparent",
-                      color: isSelected ? "var(--t-opp-bright)" : "var(--t-bright)",
+                      background: isSelected
+                        ? "var(--base-opp)"
+                        : "transparent",
+                      color: isSelected
+                        ? "var(--t-opp-bright)"
+                        : "var(--t-bright)",
                       borderColor: "var(--st-bright)",
                     }}
                   >
@@ -90,15 +102,26 @@ export default function WorksCatalog() {
                             style={{
                               width: "100%",
                               height: "100%",
-                              objectFit: project.image.endsWith(".svg") ? "contain" : "cover",
-                              padding: project.image.endsWith(".svg") ? "4rem" : 0,
-                              backgroundColor: project.image.endsWith(".svg") ? "#111216" : undefined,
+                              objectFit: project.image.endsWith(".svg")
+                                ? "contain"
+                                : "cover",
+                              padding: project.image.endsWith(".svg")
+                                ? "clamp(2rem, 5vw, 4rem)"
+                                : 0,
+                              backgroundColor: project.image.endsWith(".svg")
+                                ? "#111216"
+                                : undefined,
                             }}
                           />
                           <div className="mxd-project-item__tags">
-                            <span className="tag tag-default tag-permanent">{project.category}</span>
+                            <span className="tag tag-default tag-permanent">
+                              {project.category}
+                            </span>
                             {project.tags.slice(0, 2).map((tag) => (
-                              <span key={tag} className="tag tag-default tag-permanent">
+                              <span
+                                key={tag}
+                                className="tag tag-default tag-permanent"
+                              >
                                 {tag}
                               </span>
                             ))}
@@ -124,18 +147,26 @@ export default function WorksCatalog() {
                           <span
                             style={{
                               fontFamily: "var(--_font-accent)",
-                              fontSize: "clamp(3.6rem, 5vw, 5.4rem)",
+                              fontSize: "clamp(2.8rem, 7vw, 5.2rem)",
                               fontWeight: 700,
                               letterSpacing: "-0.04em",
                               color: "#ffffff",
+                              textAlign: "center",
+                              paddingInline: "1.6rem",
+                              overflowWrap: "anywhere",
                             }}
                           >
                             {project.monogram || project.title}
                           </span>
                           <div className="mxd-project-item__tags">
-                            <span className="tag tag-default tag-permanent">{project.category}</span>
+                            <span className="tag tag-default tag-permanent">
+                              {project.category}
+                            </span>
                             {project.tags.slice(0, 2).map((tag) => (
-                              <span key={tag} className="tag tag-default tag-permanent">
+                              <span
+                                key={tag}
+                                className="tag tag-default tag-permanent"
+                              >
                                 {tag}
                               </span>
                             ))}
@@ -144,18 +175,33 @@ export default function WorksCatalog() {
                       )}
 
                       <div className="mxd-project-item__promo">
-                        <div className="mxd-project-item__name" style={{ marginBottom: "0.6rem" }}>
+                        <div
+                          className="mxd-project-item__name"
+                          style={{ marginBottom: "0.6rem" }}
+                        >
                           <Link href={`/works/${project.slug}`}>
                             <span>{project.title}</span>
                           </Link>
                         </div>
-                        <p className="t-small t-muted" style={{ marginBottom: "0.8rem" }}>
+                        <p
+                          className="t-small t-muted"
+                          style={{ marginBottom: "0.8rem" }}
+                        >
                           {project.role} | {project.year}
                         </p>
-                        <p className="t-small" style={{ marginBottom: "1.6rem" }}>
+                        <p
+                          className="t-small"
+                          style={{ marginBottom: "1.6rem" }}
+                        >
                           {project.description}
                         </p>
-                        <div style={{ display: "flex", flexWrap: "wrap", gap: "1rem" }}>
+                        <div
+                          style={{
+                            display: "flex",
+                            flexWrap: "wrap",
+                            gap: "1rem",
+                          }}
+                        >
                           <AnimatedButton
                             text="View Details"
                             className="btn btn-anim btn-default btn-small btn-opposite slide-right-up"
@@ -211,7 +257,8 @@ export default function WorksCatalog() {
                     rel="noreferrer"
                   >
                     <h6 className="mxd-links-lines__title">
-                      {item.name} <span className="t-small t-muted">· {item.tag}</span>
+                      {item.name}{" "}
+                      <span className="t-small t-muted">· {item.tag}</span>
                     </h6>
                     <div className="mxd-links-lines__icon">
                       <i className="ph ph-arrow-up-right" />

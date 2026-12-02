@@ -37,7 +37,7 @@ export default function AnimateRotation({
               scrub: true,
               toggleActions: "play none none reverse",
             },
-          }
+          },
         )
       : undefined;
 
