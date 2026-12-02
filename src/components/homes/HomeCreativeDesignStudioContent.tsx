@@ -131,7 +131,7 @@ export default function HomeCreativeDesignStudioContent() {
                             <p>
                               310+ HF model downloads &amp;
                               <br />
-                              <Link href="/about#security">
+                              <Link href="/about#security" scroll={false}>
                                 verified HackerOne / Bugcrowd reports
                               </Link>
                             </p>
@@ -571,6 +571,7 @@ export default function HomeCreativeDesignStudioContent() {
                           <Link
                             className="btn btn-round btn-round-large btn-base slide-right-up anim-no-delay"
                             href="/about#security"
+                            scroll={false}
                             aria-label="View HackerOne and Bugcrowd disclosures"
                           >
                             <i className="ph-bold ph-arrow-up-right" />
@@ -724,6 +725,7 @@ export default function HomeCreativeDesignStudioContent() {
                           <Link
                             className="btn btn-round btn-round-large btn-base slide-right-up anim-no-delay"
                             href="/about#teaching"
+                            scroll={false}
                             aria-label="Read teaching and athletics record"
                           >
                             <i className="ph-bold ph-arrow-up-right" />

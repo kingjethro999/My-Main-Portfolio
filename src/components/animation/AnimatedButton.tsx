@@ -59,7 +59,9 @@ export default function AnimatedButton({
     ...(href && !isInternalLink
       ? { href, target, ...(externalRel ? { rel: externalRel } : {}) }
       : {}),
-    ...(isInternalLink ? { href } : {}),
+    ...(isInternalLink
+      ? { href, ...(href?.includes("#") ? { scroll: false } : {}) }
+      : {}),
     ...rest,
   };
 

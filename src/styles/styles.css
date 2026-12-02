@@ -640,15 +640,65 @@ p,
   }
 }
 
+@media only screen and (max-width: 767px) {
+  .mxd-container,
+  .mxd-project-item__promo,
+  .mxd-footer__footer-blocks,
+  .mxd-hero-00__wrap,
+  .mxd-hero-01__wrap,
+  .mxd-hero-06__bottom,
+  .mxd-hero-06__btn-mobile,
+  .mxd-hero-06__video,
+  .mxd-hero-06__list,
+  .hero-06-headline__descr,
+  .mxd-hero-07__bottom,
+  .mxd-hero-08__bottom,
+  .mxd-hero-09__headline,
+  .mxd-hero-09__objects,
+  .mxd-demo-cards__image.card-image-padding,
+  .mxd-demo-cards__content,
+  .testimonials-slider,
+  .mxd-blog-preview__data {
+    padding: 0 1rem;
+  }
+
+  .mxd-container.fullwidth-container,
+  .mxd-container.no-padding-container,
+  .testimonials-slider.no-padding {
+    padding: 0;
+  }
+
+  .mxd-container.grid-container,
+  .mxd-container.grid-l-container {
+    padding: 0 1.5rem;
+  }
+
+  .post-secondary__descr {
+    padding: 0 1rem 0.1rem;
+  }
+
+  .mxd-hero-02-scroll__wrap {
+    padding: 0 1rem 100vh;
+  }
+
+  .mxd-hero-04__right.mxd-grid-item {
+    padding: 0 0 5.2rem;
+  }
+
+  .hero-04-headline__avatars .mxd-avatars-group {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1.4rem;
+  }
+}
+
+@media only screen and (min-width: 768px) {
+  .mxd-blog-preview__data {
+    padding: 0 3rem;
+  }
+}
+
 @media (max-width: 480px) {
-  .mxd-container {
-    padding-inline: 1.8rem;
-  }
-
-  .mxd-container.fullwidth-container {
-    padding-inline: 0;
-  }
-
   .mxd-header {
     left: 1.8rem;
     width: calc(100% - 9.2rem);
@@ -660,10 +710,35 @@ p,
     padding-inline: 1.8rem;
   }
 
-  .mxd-footer__footer-blocks,
   .mxd-footer__fullwidth-text {
     padding-inline: 1.8rem;
   }
+}
+
+.form__reply {
+  pointer-events: none;
+}
+
+.form__reply.is-visible {
+  pointer-events: auto;
+}
+
+.kj-contact-status {
+  margin-top: 2.4rem;
+  padding: 2rem 2.2rem;
+  border-radius: var(--_radius-m);
+  background-color: var(--base-tint);
+  border: 1px solid var(--st-muted);
+  display: flex;
+  flex-direction: column;
+  gap: 1.4rem;
+}
+
+.kj-contact-status__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.2rem;
+  align-items: center;
 }
 
 /* Teaching Stats Responsive Grid */

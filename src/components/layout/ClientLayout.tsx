@@ -2,7 +2,7 @@
 
 import React, { useEffect, useLayoutEffect, useRef, useState } from "react";
 import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { Flip } from "gsap/Flip";
@@ -11,6 +11,12 @@ import menuData from "@/data/menu.json";
 import AnimatedButton from "@/components/animation/AnimatedButton";
 
 gsap.registerPlugin(Flip, ScrollTrigger);
+
+type LenisInstance = NonNullable<ReturnType<typeof useLenis>>;
+
+let sharedLenis: LenisInstance | null = null;
+const MENU_CLOSE_EVENT = "kj:close-menu";
+const HASH_SCROLL_OFFSET = -32;
 
 interface SubmenuItem {
   label: string;
@@ -82,6 +88,15 @@ function MobileMenu() {
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [pathname]);
+
+  useEffect(() => {
+    const handleForceClose = () => {
+      closeMenu(true);
+    };
+    window.addEventListener(MENU_CLOSE_EVENT, handleForceClose);
+    return () => window.removeEventListener(MENU_CLOSE_EVENT, handleForceClose);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   useEffect(() => {
     if (!isMenuActive) return;
@@ -658,7 +673,6 @@ function InitScroll() {
 
 function ScrollTop() {
   const [visible, setVisible] = useState(false);
-  const lenis = useLenis();
 
   useEffect(() => {
     const onScroll = () => {
@@ -676,8 +690,8 @@ function ScrollTop() {
       className="btn btn-to-top slide-up"
       onClick={(e) => {
         e.preventDefault();
-        if (lenis) {
-          lenis.scrollTo(0, { immediate: false, duration: 1.5 });
+        if (sharedLenis) {
+          sharedLenis.scrollTo(0, { immediate: false, duration: 1.5 });
         } else {
           window.scrollTo({ top: 0, behavior: "smooth" });
         }
@@ -701,6 +715,7 @@ function LenisProxy({ isIOS }: { isIOS: boolean }) {
     let resizeTimer: ReturnType<typeof setTimeout> | undefined;
     if (isIOS || !lenis) return;
 
+    sharedLenis = lenis;
     let pinType: "transform" | "fixed" = "fixed";
     try {
       pinType = document.body.style.transform ? "transform" : "fixed";
@@ -749,6 +764,9 @@ function LenisProxy({ isIOS }: { isIOS: boolean }) {
     cleanupRef.current = () => {
       clearTimeout(initTimer);
       clearTimeout(resizeTimer);
+      if (sharedLenis === lenis) {
+        sharedLenis = null;
+      }
       lenis.off("scroll", ScrollTrigger.update);
       window.removeEventListener("resize", onResize);
       ScrollTrigger.scrollerProxy(document.body, {});
@@ -779,18 +797,268 @@ function LenisSmoothScroll() {
   );
 }
 
+function animateWindowScroll(targetY: number, durationMs: number): () => void {
+  const startY = window.scrollY;
+  const distance = targetY - startY;
+  if (Math.abs(distance) < 1 || durationMs <= 0) {
+    window.scrollTo({ top: targetY, behavior: "instant" as ScrollBehavior });
+    return () => {};
+  }
+
+  let rafId = 0;
+  let cancelled = false;
+  const startTime = performance.now();
+
+  const cancel = () => {
+    cancelled = true;
+    if (rafId) {
+      cancelAnimationFrame(rafId);
+      rafId = 0;
+    }
+    window.removeEventListener("wheel", cancel);
+    window.removeEventListener("touchstart", cancel);
+  };
+
+  window.addEventListener("wheel", cancel, { passive: true, once: true });
+  window.addEventListener("touchstart", cancel, { passive: true, once: true });
+
+  const easeInOutCubic = (t: number) =>
+    t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+
+  const step = (now: number) => {
+    if (cancelled) return;
+    const elapsed = now - startTime;
+    const progress = Math.min(elapsed / durationMs, 1);
+    const nextY = startY + distance * easeInOutCubic(progress);
+    window.scrollTo({ top: nextY, behavior: "instant" as ScrollBehavior });
+    if (progress < 1) {
+      rafId = requestAnimationFrame(step);
+    } else {
+      window.removeEventListener("wheel", cancel);
+      window.removeEventListener("touchstart", cancel);
+    }
+  };
+
+  rafId = requestAnimationFrame(step);
+  return cancel;
+}
+
+function findHashTarget(hashId: string): HTMLElement | null {
+  const byId = document.getElementById(hashId);
+  if (byId) return byId;
+  try {
+    return document.querySelector(`[name="${CSS.escape(hashId)}"]`);
+  } catch {
+    return null;
+  }
+}
+
 function ScrollReset() {
   const pathname = usePathname();
-  const lenis = useLenis();
+  const router = useRouter();
   const prevPath = useRef(pathname);
+  const initialHashHandled = useRef(false);
+  const pendingHashRef = useRef<{
+    pathname: string;
+    hashId: string;
+    fullUrl: string;
+  } | null>(null);
+  const cleanupAnimRef = useRef<(() => void) | null>(null);
+
+  const scheduleHashScroll = (hashId: string, delayMs = 140) => {
+    if (cleanupAnimRef.current) {
+      cleanupAnimRef.current();
+      cleanupAnimRef.current = null;
+    }
+
+    let cancelled = false;
+    let retryTimer: ReturnType<typeof setTimeout> | undefined;
+    let startTimer: ReturnType<typeof setTimeout> | undefined;
+    let rafId = 0;
+    let cancelWindowAnim: (() => void) | null = null;
+
+    const tryScroll = (attempt: number) => {
+      if (cancelled) return;
+      const target = findHashTarget(hashId);
+      if (!target) {
+        if (attempt < 20) {
+          retryTimer = setTimeout(() => tryScroll(attempt + 1), 60);
+        }
+        return;
+      }
+
+      try {
+        ScrollTrigger.refresh();
+      } catch {
+        // ignore refresh errors on unmount
+      }
+
+      rafId = requestAnimationFrame(() => {
+        if (cancelled) return;
+        const reducedMotion = window.matchMedia(
+          "(prefers-reduced-motion: reduce)",
+        ).matches;
+        const targetTop = Math.max(
+          0,
+          target.getBoundingClientRect().top + window.scrollY + HASH_SCROLL_OFFSET,
+        );
+
+        if (reducedMotion) {
+          if (sharedLenis) {
+            sharedLenis.scrollTo(targetTop, { immediate: true });
+          }
+          window.scrollTo({
+            top: targetTop,
+            behavior: "instant" as ScrollBehavior,
+          });
+          return;
+        }
+
+        if (sharedLenis) {
+          sharedLenis.resize();
+          sharedLenis.scrollTo(target, {
+            offset: HASH_SCROLL_OFFSET,
+            duration: 1.15,
+            easing: (t: number) =>
+              t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2,
+          });
+        } else {
+          cancelWindowAnim = animateWindowScroll(targetTop, 850);
+        }
+      });
+    };
+
+    startTimer = setTimeout(() => tryScroll(0), delayMs);
+
+    cleanupAnimRef.current = () => {
+      cancelled = true;
+      if (startTimer) clearTimeout(startTimer);
+      if (retryTimer) clearTimeout(retryTimer);
+      if (rafId) cancelAnimationFrame(rafId);
+      cancelWindowAnim?.();
+    };
+  };
 
   useEffect(() => {
+    const onDocumentClick = (e: MouseEvent) => {
+      if (
+        e.button !== 0 ||
+        e.metaKey ||
+        e.ctrlKey ||
+        e.shiftKey ||
+        e.altKey
+      ) {
+        return;
+      }
+
+      const targetNode = e.target as HTMLElement | null;
+      const anchor = targetNode?.closest("a[href]") as HTMLAnchorElement | null;
+      if (!anchor) return;
+      if (anchor.target === "_blank" || anchor.hasAttribute("download")) return;
+
+      const rawHref = anchor.getAttribute("href") || "";
+      if (
+        !rawHref ||
+        rawHref === "#" ||
+        rawHref.startsWith("mailto:") ||
+        rawHref.startsWith("tel:") ||
+        rawHref.startsWith("javascript:") ||
+        !rawHref.includes("#")
+      ) {
+        return;
+      }
+
+      let parsed: URL;
+      try {
+        parsed = new URL(anchor.href, window.location.href);
+      } catch {
+        return;
+      }
+
+      if (
+        parsed.origin !== window.location.origin ||
+        parsed.pathname.endsWith(".pdf") ||
+        parsed.hash.length <= 1
+      ) {
+        return;
+      }
+
+      const hashId = decodeURIComponent(parsed.hash.slice(1));
+      if (!hashId) return;
+
+      e.preventDefault();
+      window.dispatchEvent(new CustomEvent(MENU_CLOSE_EVENT));
+
+      const fullUrl = `${parsed.pathname}${parsed.search}${parsed.hash}`;
+
+      if (parsed.pathname === pathname) {
+        window.history.pushState(null, "", fullUrl);
+        scheduleHashScroll(hashId, 20);
+        return;
+      }
+
+      pendingHashRef.current = {
+        pathname: parsed.pathname,
+        hashId,
+        fullUrl,
+      };
+      router.push(`${parsed.pathname}${parsed.search}`, { scroll: false });
+    };
+
+    const onHashChange = () => {
+      const hash = window.location.hash;
+      if (hash.length > 1) {
+        scheduleHashScroll(decodeURIComponent(hash.slice(1)), 40);
+      }
+    };
+
+    document.addEventListener("click", onDocumentClick, true);
+    window.addEventListener("hashchange", onHashChange);
+    return () => {
+      document.removeEventListener("click", onDocumentClick, true);
+      window.removeEventListener("hashchange", onHashChange);
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [pathname, router]);
+
+  useEffect(() => {
+    if (!initialHashHandled.current) {
+      initialHashHandled.current = true;
+      const initialHash = window.location.hash;
+      if (initialHash.length > 1) {
+        if (sharedLenis) {
+          sharedLenis.scrollTo(0, { immediate: true });
+        }
+        window.scrollTo({ top: 0, behavior: "instant" as ScrollBehavior });
+        scheduleHashScroll(decodeURIComponent(initialHash.slice(1)), 180);
+      }
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  useLayoutEffect(() => {
     if (prevPath.current !== pathname) {
       prevPath.current = pathname;
-      if (lenis) {
-        lenis.scrollTo(0, { immediate: true });
+
+      if (sharedLenis) {
+        sharedLenis.scrollTo(0, { immediate: true, force: true });
       }
-      window.scrollTo(0, 0);
+      window.scrollTo({ top: 0, behavior: "instant" as ScrollBehavior });
+
+      const pending = pendingHashRef.current;
+      if (pending && pending.pathname === pathname) {
+        pendingHashRef.current = null;
+        window.history.replaceState(null, "", pending.fullUrl);
+        scheduleHashScroll(pending.hashId, 160);
+        return;
+      }
+
+      const currentHash = window.location.hash;
+      if (currentHash.length > 1) {
+        scheduleHashScroll(decodeURIComponent(currentHash.slice(1)), 160);
+        return;
+      }
+
       requestAnimationFrame(() => {
         try {
           ScrollTrigger.refresh();
@@ -799,7 +1067,14 @@ function ScrollReset() {
         }
       });
     }
-  }, [pathname, lenis]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [pathname]);
+
+  useEffect(() => {
+    return () => {
+      cleanupAnimRef.current?.();
+    };
+  }, []);
 
   return null;
 }

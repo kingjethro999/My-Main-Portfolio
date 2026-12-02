@@ -2,6 +2,7 @@
 
 import React, { useState } from "react";
 import Image from "next/image";
+import Link from "next/link";
 import awardsData from "@/data/awards.json";
 import RevealText from "@/components/animation/RevealText";
 import AnimatedButton from "@/components/animation/AnimatedButton";
@@ -69,17 +70,8 @@ export default function Awards() {
               const isExternal =
                 award.url.startsWith("http") || award.url.endsWith(".pdf");
               const isActive = hoverState.activeIndex === index;
-              return (
-                <a
-                  key={index}
-                  className="mxd-awards-list__item hover-reveal__item"
-                  href={award.url}
-                  target={isExternal ? "_blank" : undefined}
-                  rel={isExternal ? "noreferrer" : undefined}
-                  onMouseEnter={(e) => handlePointer(index, e)}
-                  onMouseMove={(e) => handlePointer(index, e)}
-                  onMouseLeave={handleMouseLeave}
-                >
+              const content = (
+                <>
                   <div className="mxd-awards-list__border anim-uni-in-up" />
                   <div
                     style={{
@@ -139,7 +131,38 @@ export default function Awards() {
                     </div>
                   </div>
                   <div className="mxd-awards-list__border anim-uni-in-up" />
-                </a>
+                </>
+              );
+
+              if (isExternal) {
+                return (
+                  <a
+                    key={index}
+                    className="mxd-awards-list__item hover-reveal__item"
+                    href={award.url}
+                    target="_blank"
+                    rel="noreferrer"
+                    onMouseEnter={(e) => handlePointer(index, e)}
+                    onMouseMove={(e) => handlePointer(index, e)}
+                    onMouseLeave={handleMouseLeave}
+                  >
+                    {content}
+                  </a>
+                );
+              }
+
+              return (
+                <Link
+                  key={index}
+                  className="mxd-awards-list__item hover-reveal__item"
+                  href={award.url}
+                  scroll={!award.url.includes("#")}
+                  onMouseEnter={(e) => handlePointer(index, e)}
+                  onMouseMove={(e) => handlePointer(index, e)}
+                  onMouseLeave={handleMouseLeave}
+                >
+                  {content}
+                </Link>
               );
             })}
           </div>

@@ -7,6 +7,7 @@ import { z } from "zod";
 import { ToastContainer, toast } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
 import AnimatedButton from "@/components/animation/AnimatedButton";
+import { PROFILE } from "@/data/portfolio";
 
 const contactSchema = z.object({
   Name: z.string().min(2, "Name is required"),
@@ -18,8 +19,63 @@ const contactSchema = z.object({
 
 type ContactFormValues = z.infer<typeof contactSchema>;
 
+interface ComposeResult {
+  gmailUrl: string;
+  mailtoUrl: string;
+  subject: string;
+  popupBlocked: boolean;
+}
+
+function buildContactComposeLinks(data: ContactFormValues): {
+  gmailUrl: string;
+  mailtoUrl: string;
+  subject: string;
+} {
+  const name = data.Name.trim();
+  const email = data["E-mail"].trim();
+  const company = data.Company?.trim();
+  const phone = data.Phone?.trim();
+  const message = data.Message.trim();
+
+  const subject = company
+    ? `Portfolio Inquiry: ${company} (${name})`
+    : `Portfolio Inquiry from ${name}`;
+
+  const bodyLines = [
+    message,
+    "",
+    "--",
+    `Name: ${name}`,
+    `Email: ${email}`,
+    company ? `Company / Project: ${company}` : null,
+    phone ? `Phone / WhatsApp: ${phone}` : null,
+  ].filter((line): line is string => line !== null);
+
+  const body = bodyLines.join("\n");
+
+  const gmailParams = new URLSearchParams({
+    fs: "1",
+    tf: "cm",
+    source: "mailto",
+    su: subject,
+    to: PROFILE.email,
+    body,
+  });
+
+  const mailtoParams = new URLSearchParams({
+    subject,
+    body,
+  });
+
+  return {
+    gmailUrl: `https://mail.google.com/mail/u/0/?${gmailParams.toString()}`,
+    mailtoUrl: `mailto:${PROFILE.email}?${mailtoParams.toString().replace(/\+/g, "%20")}`,
+    subject,
+  };
+}
+
 export default function ContactForm() {
-  const [submitting, setSubmitting] = useState(false);
+  const [composeResult, setComposeResult] = useState<ComposeResult | null>(null);
 
   const {
     register,
@@ -30,34 +86,32 @@ export default function ContactForm() {
     resolver: zodResolver(contactSchema),
   });
 
-  const onSubmit = async (data: ContactFormValues) => {
-    setSubmitting(true);
-    try {
-      const formspreeId = process.env.NEXT_PUBLIC_FORMSPREE_ID || "meoljlry";
-      const response = await fetch(`https://formspree.io/f/${formspreeId}`, {
-        method: "POST",
-        headers: {
-          Accept: "application/json",
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify({
-          project_name: "King Jethro Portfolio",
-          admin_email: "jethrojerrybj@gmail.com",
-          form_subject: "Portfolio Contact Message",
-          ...data,
-        }),
-      });
-      if (!response.ok) {
-        throw new Error("Form submission failed");
+  const onSubmit = (data: ContactFormValues) => {
+    const links = buildContactComposeLinks(data);
+    const popup = window.open(links.gmailUrl, "_blank");
+    if (popup) {
+      try {
+        popup.opener = null;
+      } catch {
+        // ignore cross-origin opener guard
       }
-      reset();
-      toast.success("Message sent. Thanks for reaching out.");
-    } catch {
-      toast.error(
-        "Submission failed. Please email jethrojerrybj@gmail.com directly.",
+    }
+    const popupBlocked = !popup || popup.closed;
+
+    setComposeResult({
+      ...links,
+      popupBlocked,
+    });
+
+    if (popupBlocked) {
+      toast.info(
+        `Popup blocked by your browser. Click Open in Gmail below to email ${PROFILE.email}.`,
       );
-    } finally {
-      setSubmitting(false);
+    } else {
+      reset();
+      toast.success(
+        `Gmail compose opened in a new tab addressed to ${PROFILE.email}.`,
+      );
     }
   };
 
@@ -73,34 +127,11 @@ export default function ContactForm() {
                   <div className="mxd-block__content contact">
                     <div className="mxd-block__inner-form loading__fade">
                       <div className="form-container">
-                        <div className="form__reply centered text-center">
-                          <i className="ph-fill ph-check-circle reply__icon" />
-                          <p className="reply__title">Sent</p>
-                          <span className="reply__text">
-                            Thanks for your message. I will reply as soon as
-                            possible.
-                          </span>
-                        </div>
                         <form
                           className="form contact-form"
                           id="contact-form"
                           onSubmit={handleSubmit(onSubmit)}
                         >
-                          <input
-                            type="hidden"
-                            name="project_name"
-                            defaultValue="King Jethro Portfolio"
-                          />
-                          <input
-                            type="hidden"
-                            name="admin_email"
-                            defaultValue="jethrojerrybj@gmail.com"
-                          />
-                          <input
-                            type="hidden"
-                            name="form_subject"
-                            defaultValue="Portfolio Contact Message"
-                          />
                           <div className="container-fluid p-0">
                             <div className="row gx-0">
                               <div className="col-12 col-md-6 mxd-grid-item anim-uni-in-up">
@@ -154,12 +185,12 @@ export default function ContactForm() {
                               </div>
                               <div className="col-12 mxd-grid-item anim-uni-in-up">
                                 <AnimatedButton
-                                  text="Submit"
+                                  text="Send via Gmail"
                                   position="next"
                                   as="button"
                                   className="btn btn-anim btn-default btn-large btn-opposite slide-right-up"
                                   type="submit"
-                                  disabled={isSubmitting || submitting}
+                                  disabled={isSubmitting}
                                 >
                                   <i className="ph-bold ph-arrow-up-right" />
                                 </AnimatedButton>
@@ -167,6 +198,41 @@ export default function ContactForm() {
                             </div>
                           </div>
                         </form>
+                        {composeResult ? (
+                          <div
+                            className="kj-contact-status"
+                            role="status"
+                            aria-live="polite"
+                          >
+                            <p className="t-bright t-small">
+                              {composeResult.popupBlocked
+                                ? `Your browser blocked the new tab. Use the direct button below to open Gmail pre-filled for ${PROFILE.email}.`
+                                : `Gmail compose opened in a new tab for ${PROFILE.email} ("${composeResult.subject}"). If it did not appear, open it below.`}
+                            </p>
+                            <div className="kj-contact-status__actions">
+                              <a
+                                className="btn btn-default btn-opposite"
+                                href={composeResult.gmailUrl}
+                                target="_blank"
+                                rel="noreferrer"
+                              >
+                                <span className="btn-caption">
+                                  Open in Gmail
+                                </span>
+                                <i className="ph-bold ph-arrow-up-right" />
+                              </a>
+                              <a
+                                className="btn btn-default btn-outline"
+                                href={composeResult.mailtoUrl}
+                              >
+                                <span className="btn-caption">
+                                  Open Mail App
+                                </span>
+                                <i className="ph-bold ph-envelope" />
+                              </a>
+                            </div>
+                          </div>
+                        ) : null}
                       </div>
                     </div>
                   </div>
