@@ -8,7 +8,6 @@ import RevealText from "@/components/animation/RevealText";
 import Footer2 from "@/components/footers/Footer2";
 import JsonLd from "@/components/seo/JsonLd";
 import {
-  PROFILE,
   PROJECTS,
   getAdjacentProjects,
   getProjectBySlug,
@@ -502,14 +501,9 @@ export default async function ProjectDetailPage({
                 ) : null}
                 <div className="mxd-links-lines__item">
                   <div className="mxd-links-lines__divider" />
-                  <a
-                    className="mxd-links-lines__link"
-                    href={PROFILE.resumeUrl}
-                    target="_blank"
-                    rel="noreferrer"
-                  >
+                  <Link className="mxd-links-lines__link" href="/resume">
                     <h6 className="mxd-links-lines__title">
-                      Updated Resume (PDF){" "}
+                      View Resume{" "}
                       <span className="t-small t-muted">
                         · Full CV &amp; Roles
                       </span>
@@ -517,7 +511,7 @@ export default async function ProjectDetailPage({
                     <div className="mxd-links-lines__icon">
                       <i className="ph ph-arrow-up-right" />
                     </div>
-                  </a>
+                  </Link>
                   <div className="mxd-links-lines__divider" />
                 </div>
               </div>

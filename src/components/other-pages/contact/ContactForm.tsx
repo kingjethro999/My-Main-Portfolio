@@ -8,6 +8,7 @@ import { ToastContainer, toast } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
 import AnimatedButton from "@/components/animation/AnimatedButton";
 import { PROFILE } from "@/data/portfolio";
+import { buildComposeLinks, openGmailComposeTab } from "@/lib/mail";
 
 const contactSchema = z.object({
   Name: z.string().min(2, "Name is required"),
@@ -26,11 +27,7 @@ interface ComposeResult {
   popupBlocked: boolean;
 }
 
-function buildContactComposeLinks(data: ContactFormValues): {
-  gmailUrl: string;
-  mailtoUrl: string;
-  subject: string;
-} {
+function buildContactComposeLinks(data: ContactFormValues) {
   const name = data.Name.trim();
   const email = data["E-mail"].trim();
   const company = data.Company?.trim();
@@ -51,27 +48,10 @@ function buildContactComposeLinks(data: ContactFormValues): {
     phone ? `Phone / WhatsApp: ${phone}` : null,
   ].filter((line): line is string => line !== null);
 
-  const body = bodyLines.join("\n");
-
-  const gmailParams = new URLSearchParams({
-    fs: "1",
-    tf: "cm",
-    source: "mailto",
-    su: subject,
-    to: PROFILE.email,
-    body,
-  });
-
-  const mailtoParams = new URLSearchParams({
+  return buildComposeLinks({
     subject,
-    body,
+    body: bodyLines.join("\n"),
   });
-
-  return {
-    gmailUrl: `https://mail.google.com/mail/u/0/?${gmailParams.toString()}`,
-    mailtoUrl: `mailto:${PROFILE.email}?${mailtoParams.toString().replace(/\+/g, "%20")}`,
-    subject,
-  };
 }
 
 export default function ContactForm() {
@@ -88,15 +68,7 @@ export default function ContactForm() {
 
   const onSubmit = (data: ContactFormValues) => {
     const links = buildContactComposeLinks(data);
-    const popup = window.open(links.gmailUrl, "_blank");
-    if (popup) {
-      try {
-        popup.opener = null;
-      } catch {
-        // ignore cross-origin opener guard
-      }
-    }
-    const popupBlocked = !popup || popup.closed;
+    const popupBlocked = openGmailComposeTab(links.gmailUrl);
 
     setComposeResult({
       ...links,

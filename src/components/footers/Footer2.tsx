@@ -84,8 +84,7 @@ export default function Footer2() {
                 </li>
                 <li className="footer-nav__item anim-uni-in-up">
                   <AnimatedButton
-                    href={PROFILE.resumeUrl}
-                    target="_blank"
+                    href="/resume"
                     text="Resume"
                     className="footer-nav__link btn-anim"
                   />
@@ -101,11 +100,9 @@ export default function Footer2() {
             </div>
             <div className="footer-blocks__links anim-uni-in-up">
               <AnimatedButton
-                text="Download Resume (PDF)"
-                as="a"
+                text="View Resume"
                 className="btn btn-line-xsmall btn-muted slide-right anim-no-delay"
-                href={PROFILE.resumeUrl}
-                target="_blank"
+                href="/resume"
               >
                 <i className="ph ph-arrow-right" />
               </AnimatedButton>

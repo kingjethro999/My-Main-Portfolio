@@ -11,8 +11,12 @@
     "href": "/works"
   },
   {
-    "title": "About & Resume",
+    "title": "About",
     "href": "/about"
+  },
+  {
+    "title": "View Resume",
+    "href": "/resume"
   },
   {
     "title": "Contact",

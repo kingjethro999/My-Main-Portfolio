@@ -310,9 +310,8 @@ export default function AboutPageContent() {
                                 <div className="mxd-section-title__controls anim-uni-in-up">
                                   <AnimatedButton
                                     className="btn btn-anim btn-default btn-outline slide-right-up"
-                                    text="Download Resume"
-                                    href={PROFILE.resumeUrl}
-                                    target="_blank"
+                                    text="View Resume"
+                                    href="/resume"
                                   >
                                     <i className="ph-bold ph-arrow-up-right" />
                                   </AnimatedButton>
@@ -347,13 +346,21 @@ export default function AboutPageContent() {
                         <p className="anim-uni-in-up" style={{ marginBottom: "1.4rem" }}>
                           Responsible disclosures verified across HackerOne and Bugcrowd alongside open-weight model releases on Hugging Face.
                         </p>
-                        <div style={{ display: "flex", flexWrap: "wrap", gap: "0.85rem", alignItems: "center" }}>
-                          <span className="bounty-logo-badge">
-                            <Image src="/img/bounty/hackerone.png" alt="HackerOne" width={120} height={42} />
-                          </span>
-                          <span className="bounty-logo-badge">
-                            <Image src="/img/bounty/bugcrowd.png" alt="Bugcrowd" width={120} height={42} />
-                          </span>
+                        <div style={{ display: "flex", flexWrap: "wrap", gap: "1.4rem", alignItems: "center" }}>
+                          <Image
+                            src="/img/bounty/hackerone.svg"
+                            alt="HackerOne"
+                            width={32}
+                            height={32}
+                            className="kj-bounty-logo kj-tech-icon--invert-dark"
+                          />
+                          <Image
+                            src="/img/bounty/bugcrowd.svg"
+                            alt="Bugcrowd"
+                            width={32}
+                            height={32}
+                            className="kj-bounty-logo"
+                          />
                         </div>
                       </div>
                     </div>
@@ -370,9 +377,13 @@ export default function AboutPageContent() {
                       <div className="bg-base-tint radius-m padding-4" style={{ height: "100%", display: "flex", flexDirection: "column", justifyContent: "space-between", gap: "1.6rem" }}>
                         <div>
                           <div style={{ display: "flex", flexWrap: "wrap", justifyContent: "space-between", alignItems: "center", gap: "1rem", marginBottom: "1.6rem" }}>
-                            <span className="bounty-logo-badge">
-                              <Image src={bounty.logo} alt={bounty.company} width={96} height={32} />
-                            </span>
+                            <Image
+                              src={bounty.logo}
+                              alt={bounty.company}
+                              width={96}
+                              height={32}
+                              className="kj-bounty-logo"
+                            />
                             <span className="tag tag-default tag-outline">{bounty.platform}</span>
                           </div>
                           <h4 style={{ marginBottom: "0.6rem" }}>{bounty.company}</h4>
@@ -548,10 +559,9 @@ export default function AboutPageContent() {
                     <div className="col-12 col-xl-3 mxd-grid-item no-margin">
                       <div className="mxd-section-title__hrcontrols anim-uni-in-up">
                         <AnimatedButton
-                          text="Resume PDF"
+                          text="View Resume"
                           className="btn btn-anim btn-default btn-outline slide-right-up"
-                          href={PROFILE.resumeUrl}
-                          target="_blank"
+                          href="/resume"
                         >
                           <i className="ph-bold ph-arrow-up-right" />
                         </AnimatedButton>

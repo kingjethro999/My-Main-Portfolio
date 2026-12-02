@@ -89,15 +89,13 @@ export default function TestimonialsSlider() {
                                 />
                               </div>
                               <div className="mxd-testimonials-card__company">
-                                <span className="bounty-logo-badge">
-                                  <Image
-                                    alt={item.authorCompany}
-                                    src={item.companyLogo}
-                                    width={item.companyLogoWidth}
-                                    height={item.companyLogoHeight}
-                                    style={{ maxHeight: "28px", width: "auto" }}
-                                  />
-                                </span>
+                                <Image
+                                  alt={item.authorCompany}
+                                  src={item.companyLogo}
+                                  width={item.companyLogoWidth}
+                                  height={item.companyLogoHeight}
+                                  className="kj-bounty-logo"
+                                />
                               </div>
                             </div>
                             <div className="mxd-testimonials-card__text">

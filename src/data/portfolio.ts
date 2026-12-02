@@ -177,7 +177,7 @@ export const BUG_BOUNTY_FINDINGS: BugBountyFindingItem[] = [
     criticalCount: 2,
     mediumCount: 0,
     lowCount: 0,
-    logo: "/img/bounty/mercadolibre.webp",
+    logo: "/img/bounty/mercadolibre.svg",
     notes:
       "Two valid Critical-severity vulnerability reports submitted and accepted via HackerOne.",
   },
@@ -199,7 +199,7 @@ export const BUG_BOUNTY_FINDINGS: BugBountyFindingItem[] = [
     criticalCount: 0,
     mediumCount: 1,
     lowCount: 0,
-    logo: "/img/bounty/paypal.jpg",
+    logo: "/img/bounty/paypal.svg",
     notes:
       "Valid Medium-severity security finding accepted through PayPal bug bounty triage.",
   },
@@ -210,7 +210,7 @@ export const BUG_BOUNTY_FINDINGS: BugBountyFindingItem[] = [
     criticalCount: 0,
     mediumCount: 1,
     lowCount: 2,
-    logo: "/img/tech-icons/supabase.svg",
+    logo: "/img/tech-icons/official/supabase.svg",
     notes:
       "Three valid vulnerability disclosures accepted across infrastructure and API surfaces.",
   },
@@ -1060,7 +1060,7 @@ export const MORE_DEPLOYMENTS = [
 ];
 
 export const TECH_STACK: TechStackItem[] = [
-  // Languages (12)
+  // 1. Languages
   {
     name: "TypeScript",
     icon: "/img/tech-icons/official/typescript.svg",
@@ -1088,14 +1088,14 @@ export const TECH_STACK: TechStackItem[] = [
     role: "PyTorch, FastAPI & Scrapers",
   },
   {
-    name: "PHP",
-    icon: "/img/tech-icons/official/php.svg",
-    role: "Academic & Web Portals",
-  },
-  {
     name: "Kotlin",
     icon: "/img/tech-icons/official/kotlin.svg",
     role: "Native Android (D.A.R.K)",
+  },
+  {
+    name: "PHP",
+    icon: "/img/tech-icons/official/php.svg",
+    role: "Academic & Web Portals",
   },
   {
     name: "C#",
@@ -1122,8 +1122,106 @@ export const TECH_STACK: TechStackItem[] = [
     icon: "/img/tech-icons/official/css3.svg",
     role: "Responsive Layout Systems",
   },
+  {
+    name: "Bash",
+    icon: "/img/tech-icons/official/bash.svg",
+    role: "Shell Automation & Scripts",
+    invertOnDark: true,
+  },
 
-  // Frontend, Mobile & 3D (12)
+  // 2. Web & Dev Tools
+  {
+    name: "Vite",
+    icon: "/img/tech-icons/official/vite.svg",
+    role: "Fast Web Bundling",
+  },
+  {
+    name: "Docker",
+    icon: "/img/tech-icons/official/docker.svg",
+    role: "Containerized Services",
+  },
+  {
+    name: "Kubernetes",
+    icon: "/img/tech-icons/official/kubernetes.svg",
+    role: "Workload Orchestration",
+  },
+  {
+    name: "Linux",
+    icon: "/img/tech-icons/official/linux.svg",
+    role: "Server & Runtime Environments",
+  },
+  {
+    name: "Git",
+    icon: "/img/tech-icons/official/git.svg",
+    role: "Version Control & Branching",
+  },
+  {
+    name: "GitHub Actions",
+    icon: "/img/tech-icons/official/github-actions.svg",
+    role: "CI/CD & GoReleaser",
+  },
+  {
+    name: "pnpm",
+    icon: "/img/tech-icons/official/pnpm.svg",
+    role: "Workspace Package Manager",
+  },
+  {
+    name: "Turborepo",
+    icon: "/img/tech-icons/official/turborepo.svg",
+    role: "Monorepo Build Pipelines",
+  },
+  {
+    name: "Drizzle ORM",
+    icon: "/img/tech-icons/official/drizzle.svg",
+    role: "Type-Safe SQL (Moxie)",
+  },
+  {
+    name: "Mongoose",
+    icon: "/img/tech-icons/official/mongoose.svg",
+    role: "Typed Mongo Schemas",
+  },
+  {
+    name: "Playwright",
+    icon: "/img/tech-icons/official/playwright.svg",
+    role: "HauntView & wtt Audits",
+  },
+  {
+    name: "Vitest",
+    icon: "/img/tech-icons/official/vitest.svg",
+    role: "Zyrk Unit & Safety Tests",
+  },
+  {
+    name: "Jest",
+    icon: "/img/tech-icons/official/jest.svg",
+    role: "Automated Test Suites",
+  },
+  {
+    name: "ESLint",
+    icon: "/img/tech-icons/official/eslint.svg",
+    role: "Static Code Quality",
+  },
+  {
+    name: "Prettier",
+    icon: "/img/tech-icons/official/prettier.svg",
+    role: "Code Formatting Standards",
+  },
+  {
+    name: "Chrome Extensions",
+    icon: "/img/tech-icons/official/chrome.svg",
+    role: "Manifest V3 Extensions",
+  },
+  {
+    name: "Figma",
+    icon: "/img/tech-icons/official/figma.svg",
+    role: "Product Interface Design",
+  },
+  {
+    name: "Jupyter",
+    icon: "/img/tech-icons/official/jupyter.svg",
+    role: "Training & Eval Notebooks",
+  },
+
+  // 3. Frameworks & Libraries
   {
     name: "React",
     icon: "/img/tech-icons/official/react.svg",
@@ -1152,25 +1250,15 @@ export const TECH_STACK: TechStackItem[] = [
     role: "Design Tokens & UI",
   },
   {
-    name: "Three.js",
-    icon: "/img/tech-icons/official/threejs.svg",
-    role: "3d-viewre & WebGL Games",
-    invertOnDark: true,
-  },
-  {
     name: "GSAP",
     icon: "/img/tech-icons/official/gsap.svg",
     role: "Scroll & Timeline Motion",
   },
   {
-    name: "Vite",
-    icon: "/img/tech-icons/official/vite.svg",
-    role: "Fast Web Bundling",
-  },
-  {
-    name: "Redux / Zustand",
-    icon: "/img/tech-icons/official/redux.svg",
-    role: "Client State Stores",
+    name: "Three.js",
+    icon: "/img/tech-icons/official/threejs.svg",
+    role: "3d-viewre & WebGL Scenes",
+    invertOnDark: true,
   },
   {
     name: "React Router",
@@ -1178,21 +1266,24 @@ export const TECH_STACK: TechStackItem[] = [
     role: "SPA Navigation",
   },
   {
-    name: "Chrome Extensions",
-    icon: "/img/tech-icons/official/chrome.svg",
-    role: "Manifest V3 Extensions",
+    name: "Redux / Zustand",
+    icon: "/img/tech-icons/official/redux.svg",
+    role: "Client State Stores",
   },
   {
-    name: "WordPress",
-    icon: "/img/tech-icons/official/wordpress.svg",
-    role: "Agency Client Sites",
+    name: "Framer Motion",
+    icon: "/img/tech-icons/official/framer-motion.svg",
+    role: "Interactive UI Motion",
   },
-
-  // Backend, APIs & Agents (10)
   {
     name: "Node.js",
     icon: "/img/tech-icons/official/nodejs.svg",
     role: "CLIs, Zyrk & APIs",
+  },
+  {
+    name: "Bun",
+    icon: "/img/tech-icons/official/bun.svg",
+    role: "Fast JS/TS Runtime",
   },
   {
     name: "Express",
@@ -1217,6 +1308,21 @@ export const TECH_STACK: TechStackItem[] = [
     role: "MVC Web Architecture",
   },
   {
+    name: "Electron",
+    icon: "/img/tech-icons/official/electron.svg",
+    role: "Offline Desktop Apps",
+  },
+  {
+    name: "WordPress",
+    icon: "/img/tech-icons/official/wordpress.svg",
+    role: "Agency Client Sites",
+  },
+  {
+    name: "PyTorch",
+    icon: "/img/tech-icons/official/pytorch.svg",
+    role: "Fine-Tuning & Accel_Sim",
+  },
+  {
     name: "GraphQL",
     icon: "/img/tech-icons/official/graphql.svg",
     role: "Typed Query Schemas",
@@ -1238,32 +1344,17 @@ export const TECH_STACK: TechStackItem[] = [
     icon: "/img/tech-icons/official/zod.svg",
     role: "Schema Validation",
   },
-  {
-    name: "Electron",
-    icon: "/img/tech-icons/official/electron.svg",
-    role: "Offline Desktop Apps",
-  },
 
-  // Databases, ORMs & Storage (9)
+  // 4. Databases & Platforms / Companies
   {
     name: "PostgreSQL",
     icon: "/img/tech-icons/official/postgresql.svg",
     role: "PromptDock, Moxie & Neon",
   },
   {
-    name: "Drizzle ORM",
-    icon: "/img/tech-icons/official/drizzle.svg",
-    role: "Type-Safe SQL (Moxie)",
-  },
-  {
     name: "MongoDB",
     icon: "/img/tech-icons/official/mongodb.svg",
     role: "Campor & Aquilla DB",
-  },
-  {
-    name: "Mongoose",
-    icon: "/img/tech-icons/official/mongoose.svg",
-    role: "Typed Mongo Schemas",
   },
   {
     name: "SQLite",
@@ -1278,7 +1369,34 @@ export const TECH_STACK: TechStackItem[] = [
   {
     name: "Supabase",
     icon: "/img/tech-icons/official/supabase.svg",
-    role: "Auth, RLS & Realtime",
+    role: "Auth, Postgres RLS & Security",
+  },
+  {
+    name: "NVIDIA NIM",
+    icon: "/img/tech-icons/official/nvidia.svg",
+    role: "Inference & Fallbacks",
+  },
+  {
+    name: "Hugging Face",
+    icon: "/img/tech-icons/official/huggingface.svg",
+    role: "Moxie0.1 & 0.2 Releases",
+  },
+  {
+    name: "Ollama",
+    icon: "/img/tech-icons/official/ollama.svg",
+    role: "Local GGUF Model Serving",
+    invertOnDark: true,
+  },
+  {
+    name: "Google Gemini",
+    icon: "/img/tech-icons/official/gemini.svg",
+    role: "PromptDock & VoxTalent",
+  },
+  {
+    name: "OpenAI",
+    icon: "/img/tech-icons/official/openai.svg",
+    role: "Agent & Model APIs",
+    invertOnDark: true,
   },
   {
     name: "Firebase",
@@ -1290,49 +1408,6 @@ export const TECH_STACK: TechStackItem[] = [
     icon: "/img/tech-icons/official/cloudinary.svg",
     role: "Media Storage & CDN",
   },
-
-  // AI, Models & Cloud/DevOps/QA (13)
-  {
-    name: "PyTorch",
-    icon: "/img/tech-icons/official/pytorch.svg",
-    role: "Fine-Tuning & Accel_Sim",
-  },
-  {
-    name: "Hugging Face",
-    icon: "/img/tech-icons/official/huggingface.svg",
-    role: "Moxie0.1 & 0.2 Releases",
-  },
-  {
-    name: "Gemini AI",
-    icon: "/img/tech-icons/official/gemini.svg",
-    role: "PromptDock & VoxTalent",
-  },
-  {
-    name: "NVIDIA NIM",
-    icon: "/img/tech-icons/official/nvidia.svg",
-    role: "Inference & Fallbacks",
-  },
-  {
-    name: "Ollama",
-    icon: "/img/tech-icons/official/ollama.svg",
-    role: "Local GGUF Model Serving",
-    invertOnDark: true,
-  },
-  {
-    name: "Jupyter",
-    icon: "/img/tech-icons/official/jupyter.svg",
-    role: "Training & Eval Notebooks",
-  },
-  {
-    name: "Docker",
-    icon: "/img/tech-icons/official/docker.svg",
-    role: "Containerized Services",
-  },
-  {
-    name: "Kubernetes",
-    icon: "/img/tech-icons/official/kubernetes.svg",
-    role: "Workload Orchestration",
-  },
   {
     name: "AWS",
     icon: "/img/tech-icons/official/aws.svg",
@@ -1343,21 +1418,6 @@ export const TECH_STACK: TechStackItem[] = [
     icon: "/img/tech-icons/official/vercel.svg",
     role: "Production Deployments",
     invertOnDark: true,
-  },
-  {
-    name: "GitHub Actions",
-    icon: "/img/tech-icons/official/github-actions.svg",
-    role: "CI/CD & GoReleaser",
-  },
-  {
-    name: "Playwright",
-    icon: "/img/tech-icons/official/playwright.svg",
-    role: "HauntView & wtt Audits",
-  },
-  {
-    name: "Vitest",
-    icon: "/img/tech-icons/official/vitest.svg",
-    role: "Zyrk Unit & Safety Tests",
   },
 ];
 
@@ -1381,88 +1441,88 @@ export const TECH_STACK_GROUPS: TechStackGroup[] = [
     ],
   },
   {
-    category: "Frontend, Mobile & 3D",
+    category: "Web & Dev Tools",
     summary:
-      "Responsive web interfaces, native mobile apps, and 3D WebGL viewports.",
+      "Bundlers, containers, ORMs, testing runners, linters, and release tooling.",
+    items: [
+      "Vite",
+      "Docker & Kubernetes",
+      "Linux & Git",
+      "GitHub Actions & GoReleaser",
+      "pnpm & Turborepo",
+      "Drizzle ORM & Mongoose",
+      "Playwright & Axe-Core WCAG",
+      "Vitest & Jest",
+      "ESLint & Prettier",
+      "Chrome Extensions (MV3)",
+      "Figma",
+      "Jupyter Notebooks",
+    ],
+  },
+  {
+    category: "Frameworks & Libraries",
+    summary:
+      "Application frameworks, motion engines, 3D graphics, routing, and ML libraries.",
     items: [
       "React.js",
       "Next.js (App Router)",
-      "React Native",
-      "Expo & Ignite DSL",
+      "React Native & Expo",
       "Tailwind CSS",
-      "Three.js / React Three Fiber",
       "GSAP & Lenis",
-      "Vite",
-      "Zustand & Redux",
+      "Three.js / React Three Fiber",
       "React Router",
-      "Chrome Extensions (MV3)",
-      "WordPress",
-    ],
-  },
-  {
-    category: "Backend, Systems & APIs",
-    summary: "Concurrent microservices, package managers, compilers, and APIs.",
-    items: [
-      "Go Microservices",
+      "Framer Motion",
+      "Zustand & Redux",
       "Node.js & Bun",
-      "Express",
-      "FastAPI",
-      "Django",
-      "Laravel",
-      "RESTful APIs",
-      "GraphQL",
-      "JSON-RPC & MCP",
-      "Socket.io",
-      "Zod Validation",
-      "Electron",
-    ],
-  },
-  {
-    category: "Databases, ORMs & Storage",
-    summary: "Relational, embedded, document, and real-time storage engines.",
-    items: [
-      "PostgreSQL & Neon",
-      "Drizzle ORM",
-      "MongoDB & Mongoose",
-      "SQLite (better-sqlite3)",
-      "MySQL",
-      "Supabase (Postgres & RLS)",
-      "Firebase & Firestore",
-      "Cloudinary",
-      "Database Schema Design",
-    ],
-  },
-  {
-    category: "AI, Open Weights & Evaluation",
-    summary: "Open-weight model training, local inference, and agent tooling.",
-    items: [
+      "Express & FastAPI",
+      "Django & Laravel",
+      "Electron & WordPress",
       "PyTorch",
+      "GraphQL & Socket.io",
+      "Zod Validation",
+    ],
+  },
+  {
+    category: "Companies & AI Platforms",
+    summary:
+      "AI inference providers, open-weight ecosystems, cloud hosts, and bounty programs.",
+    items: [
+      "Supabase (Postgres & RLS)",
+      "NVIDIA NIM",
       "Hugging Face (Qwen3 / Qwen2.5)",
-      "GGUF & Ollama",
-      "Jupyter Notebooks",
-      "Model Context Protocol (MCP)",
-      "NVIDIA NIM & Groq",
-      "Gemini API & OpenAI SDK",
-      "Python Liveness Detection",
+      "Ollama & GGUF",
+      "Google Gemini API",
+      "OpenAI SDK & Groq",
+      "Firebase & Firestore",
+      "Vercel",
+      "AWS",
+      "Cloudinary",
+      "HackerOne & Bugcrowd",
       "ElevenLabs & WIZZY AI",
     ],
   },
   {
-    category: "DevOps, Testing & Security",
-    summary: "Release pipelines, automated verification, and offensive AppSec.",
+    category: "Databases & Storage",
+    summary: "Relational, embedded, document, and serverless data layers.",
     items: [
-      "Docker & Kubernetes",
-      "AWS & Vercel",
-      "GitHub Actions CI/CD",
-      "GoReleaser",
-      "Turborepo & pnpm",
-      "Linux & Git",
-      "Playwright & Axe-Core WCAG",
-      "Vitest & Jest",
-      "ESLint & Prettier",
-      "HackerOne & Bugcrowd",
-      "AES-256-GCM & AppSec",
-      "Figma & PSM I Scrum",
+      "PostgreSQL & Neon",
+      "MongoDB",
+      "SQLite (better-sqlite3)",
+      "MySQL",
+      "Database Schema Design",
+    ],
+  },
+  {
+    category: "Systems & Security Architecture",
+    summary: "Agent protocols, distributed APIs, verification, and AppSec.",
+    items: [
+      "Model Context Protocol (MCP)",
+      "Go Microservices & REST APIs",
+      "JSON-RPC",
+      "OWASP AppSec & Bug Bounty",
+      "AES-256-GCM Encryption",
+      "Python Liveness Detection",
+      "Certified PSM I Scrum",
     ],
   },
 ];

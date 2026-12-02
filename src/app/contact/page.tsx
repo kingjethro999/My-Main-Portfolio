@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import React from "react";
+import Link from "next/link";
 import AnimatedButton from "@/components/animation/AnimatedButton";
-import BackgroundParallax from "@/components/animation/BackgroundParallax";
 import ContactForm from "@/components/other-pages/contact/ContactForm";
 import Footer2 from "@/components/footers/Footer2";
 import Image from "next/image";
@@ -92,13 +92,6 @@ export default function ContactPage() {
           </div>
         </div>
         <ContactForm />
-        <div className="mxd-section padding-grid-pre-mtext">
-          <div className="mxd-container">
-            <div className="mxd-divider">
-              <BackgroundParallax className="mxd-divider__image divider-image-3 parallax-img" />
-            </div>
-          </div>
-        </div>
         <div className="mxd-section padding-mtext">
           <div className="mxd-container fullwidth-container">
             <div className="mxd-block">
@@ -153,19 +146,15 @@ export default function ContactPage() {
                 ))}
                 <div className="mxd-links-lines__item">
                   <div className="mxd-links-lines__divider anim-uni-in-up" />
-                  <a
+                  <Link
                     className="mxd-links-lines__link anim-uni-in-up"
-                    href={PROFILE.resumeUrl}
-                    target="_blank"
-                    rel="noreferrer"
+                    href="/resume"
                   >
-                    <h6 className="mxd-links-lines__title">
-                      Download Resume (PDF)
-                    </h6>
+                    <h6 className="mxd-links-lines__title">View Resume</h6>
                     <div className="mxd-links-lines__icon">
                       <i className="ph ph-arrow-up-right" />
                     </div>
-                  </a>
+                  </Link>
                   <div className="mxd-links-lines__divider anim-uni-in-up" />
                 </div>
               </div>
@@ -252,13 +241,7 @@ export default function ContactPage() {
                                     </a>
                                   </li>
                                   <li className="anim-uni-in-up">
-                                    <a
-                                      href={PROFILE.resumeUrl}
-                                      target="_blank"
-                                      rel="noreferrer"
-                                    >
-                                      Resume PDF
-                                    </a>
+                                    <Link href="/resume">View Resume</Link>
                                   </li>
                                 </ul>
                               </div>
