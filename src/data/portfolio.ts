@@ -198,13 +198,13 @@ export const TEACHING_STORY = {
   role: "Student Lecturer (2025-2026)",
   institution: "Lincoln College of Science Management and Technology (University), Abuja",
   period: "Nov 2025 - Jun 2026",
-  studentsTaught: 74,
-  studentsPassed: 65,
+  studentsTaught: "70+",
+  passRate: "88%",
   gradeRange: "C+ to A",
   intakes: 3,
   cadence: "3-hour sessions, 3 times a week across 2 semesters",
   narrative:
-    "When our Head of Department left, Lincoln University College Abuja needed an instructor for React.js and React Native within the software engineering curriculum, and appointed me as Student Lecturer. My final-year schedule split project work and industrial training across two semesters, giving me room to run three-hour practical classes three times a week across three student intakes. Out of 74 students, 65 passed with grades from C+ to A, and several have since transitioned into development work.",
+    "When our Head of Department left, Lincoln University College Abuja needed an instructor for React.js and React Native within the software engineering curriculum, and appointed me as Student Lecturer. My final-year schedule split project work and industrial training across two semesters, giving me room to run three-hour practical classes three times a week across three student intakes. Across 70+ students taught, classes achieved an 88% pass rate (grades C+ to A), and several graduates have since transitioned into software development work.",
 };
 
 export const ATHLETICS_AND_LEADERSHIP: AthleticsHighlightItem[] = [
@@ -1146,7 +1146,7 @@ export const EXPERIENCE: ExperienceItem[] = [
     results: [
       "Appointed Student Lecturer to lead React.js and React Native instruction within the software engineering curriculum after our Head of Department departed.",
       "Delivered 3-hour practical classes three times per week across three intakes over two semesters alongside final-year project and industrial training work.",
-      "Guided 74 students total, with 65 passing grades ranging from C+ to A and graduates moving into practical software development roles.",
+      "Taught 70+ students across three intakes with an 88% pass rate (grades C+ to A), with graduates moving into practical software development roles.",
     ],
   },
   {

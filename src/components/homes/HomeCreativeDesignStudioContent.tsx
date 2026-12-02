@@ -409,8 +409,8 @@ export default function HomeCreativeDesignStudioContent() {
                         </div>
                         <div className="mxd-services-cards__info width-70">
                           <div className="mxd-services-cards__tags">
-                            <span className="tag tag-default tag-outline-opposite anim-uni-in-up">2025-2026</span>
-                            <span className="tag tag-default tag-outline-opposite anim-uni-in-up">65/74 Passed</span>
+                            <span className="tag tag-default tag-outline-opposite anim-uni-in-up">70+ Students</span>
+                            <span className="tag tag-default tag-outline-opposite anim-uni-in-up">88% Pass Rate</span>
                             <span className="tag tag-default tag-outline-opposite anim-uni-in-up">U-15 Captain</span>
                             <span className="tag tag-default tag-outline-opposite anim-uni-in-up">2x Sports Week</span>
                           </div>

@@ -48,13 +48,13 @@ const APPROACH_ITEMS = [
       "Shipping WITTY Fintech and WIZZY AI web/mobile platforms, Go microservices, React Native with Ignite DSL, and OLED Kotlin utilities.",
   },
   {
-    icon: "/img/tech-icons/nodejs.svg",
+    icon: "/img/tech-icons/react.svg",
     title: "Student Lecturer (2025-2026)",
     description:
-      "Lectured React.js and React Native at Lincoln University College Abuja after our HOD departed: 74 students across 3 intakes, with 65 passing grades C+ to A.",
+      "Lectured React.js and React Native at Lincoln University College Abuja after our HOD departed: 70+ students across 3 intakes, achieving an 88% pass rate (grades C+ to A).",
   },
   {
-    icon: "/img/tech-icons/figma.svg",
+    icon: "/img/tech-icons/security.svg",
     title: "HackerOne & Bugcrowd Security",
     description:
       "Verified disclosures across Mercado Libre (2 Critical), Arc.io (1 Critical, 1 Medium), PayPal (1 Medium), and Supabase (1 Medium, 2 Low).",
@@ -287,10 +287,11 @@ export default function HomeMainPage() {
                       <div className="mxd-stats-cards__inner bg-base-tint radius-m padding-4">
                         <div className="mxd-counter">
                           <p id="stats-counter-3" className="mxd-counter__number mxd-stats-number">
-                            <Counter max={74} parentClass="mxd-counter__number mxd-stats-number" />
+                            <Counter max={70} parentClass="mxd-counter__number mxd-stats-number" />
+                            +
                           </p>
                           <p className="mxd-counter__descr t-140 t-bright">
-                            Students taught in React &amp; RN (2025-2026, 65 passed C+ to A)
+                            Students taught in React &amp; RN (2025-2026, 88% pass rate)
                           </p>
                         </div>
                         <div className="mxd-stats-cards__btngroup">
@@ -599,8 +600,8 @@ export default function HomeMainPage() {
                     </div>
                     <div className="mxd-services-stack__info width-60">
                       <div className="mxd-services-cards__tags">
-                        <span className="tag tag-default tag-outline-opposite">74 Students</span>
-                        <span className="tag tag-default tag-outline-opposite">65 Passed C+ to A</span>
+                        <span className="tag tag-default tag-outline-opposite">70+ Students</span>
+                        <span className="tag tag-default tag-outline-opposite">88% Pass Rate</span>
                         <span className="tag tag-default tag-outline-opposite">U-15 Captain</span>
                         <span className="tag tag-default tag-outline-opposite">2x Sports Week</span>
                       </div>

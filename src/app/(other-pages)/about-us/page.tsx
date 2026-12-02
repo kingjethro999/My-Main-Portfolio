@@ -56,13 +56,13 @@ const APPROACH_ITEMS = [
       "Shipping WITTY Fintech and WIZZY AI platforms, Next.js apps, React Native apps, Go microservices, Rust compilers, and Kotlin Android tools.",
   },
   {
-    icon: "/img/tech-icons/nodejs.svg",
+    icon: "/img/tech-icons/react.svg",
     title: "Teaching & Technical Leadership",
     description:
-      "Lectured React.js and React Native at Lincoln University College Abuja (2025-2026), guiding 74 students with 65 passing grades C+ to A alongside CTO roles.",
+      "Lectured React.js and React Native at Lincoln University College Abuja (2025-2026), guiding 70+ students with an 88% pass rate (grades C+ to A) alongside CTO roles.",
   },
   {
-    icon: "/img/tech-icons/figma.svg",
+    icon: "/img/tech-icons/security.svg",
     title: "Offensive Security",
     description:
       "Applying bug bounty methodology across HackerOne and Bugcrowd to uncover Critical and Medium vulnerabilities in production infrastructure.",
@@ -477,8 +477,8 @@ export default function AboutUsPage() {
                   </div>
                   <div className="col-6 col-xl-3 mxd-grid-item" style={{ marginBottom: "1.8rem" }}>
                     <div className="bg-base-tint radius-m padding-4" style={{ height: "100%" }}>
-                      <p className="mxd-counter__number" style={{ fontSize: "clamp(2.8rem, 4vw, 4.4rem)", lineHeight: 1 }}>{TEACHING_STORY.studentsPassed}</p>
-                      <p className="t-small">Passed with grades {TEACHING_STORY.gradeRange}</p>
+                      <p className="mxd-counter__number" style={{ fontSize: "clamp(2.8rem, 4vw, 4.4rem)", lineHeight: 1 }}>{TEACHING_STORY.passRate}</p>
+                      <p className="t-small">Pass rate (grades {TEACHING_STORY.gradeRange})</p>
                     </div>
                   </div>
                   <div className="col-6 col-xl-3 mxd-grid-item" style={{ marginBottom: "1.8rem" }}>
@@ -780,10 +780,11 @@ export default function AboutUsPage() {
                       <div className="mxd-stats-cards__inner bg-base-tint radius-m padding-4">
                         <div className="mxd-counter">
                           <p id="stats-counter-3" className="mxd-counter__number mxd-stats-number">
-                            <Counter max={74} parentClass="mxd-counter__number mxd-stats-number" />
+                            <Counter max={70} parentClass="mxd-counter__number mxd-stats-number" />
+                            +
                           </p>
                           <p className="mxd-counter__descr t-140 t-bright">
-                            Students taught at Lincoln (2025-2026, 65 passed C+ to A)
+                            Students taught at Lincoln (2025-2026, 88% pass rate)
                           </p>
                         </div>
                         <div className="mxd-stats-cards__btngroup">
