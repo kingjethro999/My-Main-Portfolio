@@ -32,25 +32,25 @@ const MARQUEE_SERVICES = [
 
 const APPROACH_ITEMS = [
   {
-    icon: "/img/tech-icons/nextjs.svg",
+    icon: "/img/tech-icons/official/go.svg",
     title: "Systems Thinking",
     description:
       "Architecting modular codebases, custom compilers, and developer tools from first principles for long-term speed and clarity.",
   },
   {
-    icon: "/img/tech-icons/gemini.svg",
+    icon: "/img/tech-icons/official/gemini.svg",
     title: "Open-Weight AI & Tooling",
     description:
       "Fine-tuning open-weight models on Hugging Face (Moxie0.1 and Moxie0.2-14B-T4-preview) alongside local-first AI workspaces and MCP integrations.",
   },
   {
-    icon: "/img/tech-icons/reactnative.svg",
+    icon: "/img/tech-icons/official/react.svg",
     title: "Fintech, Web & Native Mobile",
     description:
       "Shipping WITTY Fintech and WIZZY AI platforms, Next.js apps, React Native apps, Go microservices, Rust compilers, and Kotlin Android tools.",
   },
   {
-    icon: "/img/tech-icons/react.svg",
+    icon: "/img/tech-icons/official/react.svg",
     title: "Teaching & Technical Leadership",
     description:
       "Lectured React.js and React Native at Lincoln University College Abuja (2025-2026), guiding 70+ students with an 88% pass rate (grades C+ to A) alongside CTO roles.",
@@ -661,12 +661,13 @@ export default function AboutPageContent() {
                 {TECH_STACK.map((tech) => (
                   <div key={tech.name} className="mxd-tech-stack-cards__item">
                     <div className="mxd-tech-stack-cards__inner">
-                      <div
-                        className="mxd-tech-stack-cards__logo"
-                        style={{ backgroundColor: "#ffffff" }}
-                      >
-                        <Image alt={tech.name} src={tech.icon} width={44} height={44} />
-                      </div>
+                      <Image
+                        alt={tech.name}
+                        src={tech.icon}
+                        width={38}
+                        height={38}
+                        className={tech.invertOnDark ? "kj-tech-icon kj-tech-icon--invert-dark" : "kj-tech-icon"}
+                      />
                       <div>
                         <p className="t-large t-bright t-caption">{tech.name}</p>
                         <p className="t-small t-muted">{tech.role}</p>
