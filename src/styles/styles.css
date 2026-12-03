@@ -398,6 +398,69 @@ p,
   }
 }
 
+.kj-stack-showcase {
+  position: relative;
+}
+
+.kj-stack-collapse {
+  position: relative;
+  overflow: hidden;
+  transition: max-height 460ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.kj-stack-collapse.is-collapsed:not(.is-measured) {
+  max-height: 36rem;
+}
+
+@media only screen and (min-width: 768px) {
+  .kj-stack-collapse.is-collapsed:not(.is-measured) {
+    max-height: 38rem;
+  }
+}
+
+.kj-stack-collapse .mxd-tech-stack-cards.grid-cards {
+  position: relative;
+  isolation: isolate;
+  z-index: 1;
+}
+
+.kj-stack-shade {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 8.5rem;
+  z-index: 3;
+  pointer-events: none;
+  background: linear-gradient(
+    180deg,
+    rgba(var(--base-rgb), 0) 0%,
+    rgba(var(--base-rgb), 0.72) 50%,
+    rgba(var(--base-rgb), 0.97) 86%,
+    var(--base) 100%
+  );
+}
+
+.kj-stack-controls {
+  position: relative;
+  z-index: 4;
+  display: flex;
+  justify-content: center;
+}
+
+.kj-stack-controls.is-collapsed {
+  margin-top: -2.4rem;
+}
+
+.kj-stack-controls.is-expanded {
+  margin-top: 2.4rem;
+}
+
+.kj-stack-toggle {
+  background-color: var(--base);
+  box-shadow: 0 8px 26px rgba(var(--base-rgb), 0.92);
+}
+
 .tech-badge-pill {
   display: inline-flex;
   align-items: center;

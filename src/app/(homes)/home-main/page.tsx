@@ -10,10 +10,11 @@ import Image from "next/image";
 import Link from "next/link";
 import RevealText from "@/components/animation/RevealText";
 import StackCards from "@/components/animation/StackCards";
+import TechStackGrid from "@/components/common/TechStackGrid";
 import TestimonialsSlider from "@/components/common/TestimonialsSlider";
 import VelocityMarquee from "@/components/animation/VelocityMarquee";
 import JsonLd from "@/components/seo/JsonLd";
-import { TECH_STACK, TECH_STACK_GROUPS } from "@/data/portfolio";
+import { TECH_STACK_GROUPS } from "@/data/portfolio";
 import { buildBreadcrumbJsonLd, buildPageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = buildPageMetadata({
@@ -1245,31 +1246,7 @@ export default function HomeMainPage() {
         <div className="mxd-section padding-pre-title">
           <div className="mxd-container grid-container">
             <div className="mxd-block">
-              <div className="mxd-tech-stack-cards grid-cards">
-                {TECH_STACK.map((tech) => (
-                  <div key={tech.name} className="mxd-tech-stack-cards__item">
-                    <div className="mxd-tech-stack-cards__inner">
-                      <Image
-                        alt={tech.name}
-                        src={tech.icon}
-                        width={38}
-                        height={38}
-                        className={
-                          tech.invertOnDark
-                            ? "kj-tech-icon kj-tech-icon--invert-dark"
-                            : "kj-tech-icon"
-                        }
-                      />
-                      <div>
-                        <p className="t-large t-bright t-caption">
-                          {tech.name}
-                        </p>
-                        <p className="t-small t-muted">{tech.role}</p>
-                      </div>
-                    </div>
-                  </div>
-                ))}
-              </div>
+              <TechStackGrid />
               <div className="kj-stack-groups">
                 {TECH_STACK_GROUPS.map((group) => (
                   <div key={group.category} className="kj-stack-group">
