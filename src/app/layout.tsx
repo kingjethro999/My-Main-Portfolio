@@ -105,6 +105,10 @@ export default function RootLayout({
   return (
     <html lang="en" className="no-touch" suppressHydrationWarning>
       <head>
+        <meta
+          name="p:domain_verify"
+          content="c49203573cabce9c29d59b082768e205"
+        />
         <link
           rel="stylesheet"
           href="https://fonts.googleapis.com/css2?family=Funnel+Display:wght@300..800&family=Funnel+Sans:wght@300..800&display=swap"
