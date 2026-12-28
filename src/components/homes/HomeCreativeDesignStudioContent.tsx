@@ -282,7 +282,7 @@ export default function HomeCreativeDesignStudioContent() {
                         Qwen3-14B
                       </span>
                       <span className="tag tag-default tag-permanent">
-                        260 Monthly Downloads
+                        357 Monthly Downloads
                       </span>
                       <span className="tag tag-default tag-permanent">
                         Next.js
@@ -537,10 +537,10 @@ export default function HomeCreativeDesignStudioContent() {
                         <div className="mxd-services-cards__info">
                           <div className="mxd-services-cards__tags">
                             <span className="tag tag-default tag-outline-opposite anim-uni-in-up">
-                              Moxie0.2-14B (260/mo)
+                              Moxie0.2-14B (357/mo)
                             </span>
                             <span className="tag tag-default tag-outline-opposite anim-uni-in-up">
-                              Moxie0.1 (50)
+                              Moxie0.1 (267/mo)
                             </span>
                             <span className="tag tag-default tag-outline-opposite anim-uni-in-up">
                               PyTorch
@@ -946,7 +946,7 @@ export default function HomeCreativeDesignStudioContent() {
                             Qwen3-14B
                           </span>
                           <span className="tag tag-default tag-permanent">
-                            260 Downloads
+                            357 Downloads
                           </span>
                         </div>
                       </Link>

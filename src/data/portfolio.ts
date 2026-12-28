@@ -139,8 +139,8 @@ export const HF_MODELS: HFModelItem[] = [
     id: "KingJet999/Moxie0.2-14B-T4-preview",
     name: "Moxie 0.2 (14B T4 Preview)",
     baseModel: "Qwen3-14B",
-    downloadsCount: 260,
-    downloadsLabel: "260 monthly downloads (as of Dec 2, 2026)",
+    downloadsCount: 357,
+    downloadsLabel: "357 monthly downloads (as of Dec 28, 2026)",
     summary:
       "14B parameter open-weight research model fine-tuned on Qwen3-14B under Apache-2.0, achieving 91/117 on a custom educational reasoning and synthesis evaluation suite with GGUF and Ollama artifacts.",
     highlights: [
@@ -155,8 +155,8 @@ export const HF_MODELS: HFModelItem[] = [
     id: "KingJet999/Moxie0.1",
     name: "Moxie 0.1 (7B Coder Fine-Tune)",
     baseModel: "Qwen2.5-Coder-7B-Instruct",
-    downloadsCount: 50,
-    downloadsLabel: "50 total downloads (as of Dec 2, 2026)",
+    downloadsCount: 267,
+    downloadsLabel: "267 downloads in the last 30 days (as of Dec 28, 2026)",
     summary:
       "First public Moxie release fine-tuned from Qwen2.5-Coder-7B-Instruct for structured code explanation, curriculum guidance, and notebook study workflows.",
     highlights: [
@@ -313,7 +313,7 @@ export const PROJECTS: ProjectItem[] = [
     role: "AI Researcher & Full-Stack Engineer",
     status: "Live Open-Weight Models",
     description:
-      "AI-native field notebook and research ecosystem backed by custom fine-tuned open-weight models (Moxie0.1 with 50 downloads and Moxie0.2-14B-T4-preview with 260 monthly downloads as of Dec 2, 2026).",
+      "AI-native field notebook and research ecosystem backed by custom fine-tuned open-weight models (Moxie0.1 with 267 downloads in the last 30 days and Moxie0.2-14B-T4-preview with 357 monthly downloads as of Dec 28, 2026).",
     summary:
       "Interactive study notebook paired with two Apache-2.0 open-weight language models fine-tuned on Qwen2.5-Coder-7B and Qwen3-14B and distributed via Hugging Face.",
     tags: ["Next.js", "Qwen3-14B", "PyTorch", "Hugging Face", "GGUF"],
@@ -328,13 +328,13 @@ export const PROJECTS: ProjectItem[] = [
       "Next.js workspace UI for structured study notes, active recall prompts, and session tracking",
     ],
     highlights: [
-      "260 monthly downloads on Moxie0.2-14B-T4-preview and 50 downloads on Moxie0.1 as of Dec 2, 2026",
+      "357 monthly downloads on Moxie0.2-14B-T4-preview and 267 downloads in the last 30 days on Moxie0.1 as of Dec 28, 2026",
       "Scored 91/117 on custom educational reasoning and synthesis evaluation suite",
       "Permissive Apache-2.0 open weights runnable locally via GGUF and Ollama",
     ],
     metrics: [
-      { label: "Moxie0.2 Downloads", value: "260 / month" },
-      { label: "Moxie0.1 Downloads", value: "50 total" },
+      { label: "Moxie0.2 Downloads", value: "357 / month" },
+      { label: "Moxie0.1 Downloads", value: "267 / last 30 days" },
       { label: "Eval Score", value: "91 / 117" },
     ],
     liveUrl: "https://huggingface.co/KingJet999/Moxie0.2-14B-T4-preview",

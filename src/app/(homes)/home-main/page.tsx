@@ -43,7 +43,7 @@ const APPROACH_ITEMS = [
     icon: "/img/tech-icons/official/gemini.svg",
     title: "Open-Weight Models & AI Tooling",
     description:
-      "Fine-tuning Moxie0.1 (50 downloads) and Moxie0.2-14B-T4-preview (260 monthly downloads) alongside local-first AI workspaces and MCP integrations.",
+      "Fine-tuning Moxie0.1 (267 downloads in the last 30 days) and Moxie0.2-14B-T4-preview (357 monthly downloads) alongside local-first AI workspaces and MCP integrations.",
   },
   {
     icon: "/img/tech-icons/official/react.svg",
@@ -645,7 +645,7 @@ export default function HomeMainPage() {
                                 Qwen3-14B
                               </span>
                               <span className="tag tag-default tag-permanent">
-                                260 Downloads
+                                357 Downloads
                               </span>
                               <span className="tag tag-default tag-permanent">
                                 Next.js
@@ -810,10 +810,10 @@ export default function HomeMainPage() {
                     <div className="mxd-services-stack__info width-60">
                       <div className="mxd-services-cards__tags">
                         <span className="tag tag-default tag-outline-opposite">
-                          Moxie0.2-14B (260/mo)
+                          Moxie0.2-14B (357/mo)
                         </span>
                         <span className="tag tag-default tag-outline-opposite">
-                          Moxie0.1 (50)
+                          Moxie0.1 (267/mo)
                         </span>
                         <span className="tag tag-default tag-outline-opposite">
                           WIZZY AI
@@ -1342,7 +1342,7 @@ export default function HomeMainPage() {
                             Qwen3-14B
                           </span>
                           <span className="tag tag-default tag-permanent">
-                            260 Downloads
+                            357 Downloads
                           </span>
                         </div>
                       </Link>

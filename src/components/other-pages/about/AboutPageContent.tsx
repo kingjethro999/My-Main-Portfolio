@@ -908,7 +908,7 @@ export default function AboutPageContent() {
                         </div>
                         <div className="mxd-blog-preview__tags">
                           <span className="tag tag-default tag-permanent">Qwen3-14B</span>
-                          <span className="tag tag-default tag-permanent">260 Downloads</span>
+                          <span className="tag tag-default tag-permanent">357 Downloads</span>
                         </div>
                       </Link>
                       <div className="mxd-blog-preview__data">

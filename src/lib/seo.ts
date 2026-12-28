@@ -39,7 +39,7 @@ export const FAQ_ITEMS: FaqItem[] = [
   {
     question: "What open-weight AI models has King Jethro published?",
     answer:
-      "King Jethro publishes open-weight language models under KingJet999 on Hugging Face. Moxie 0.2 (KingJet999/Moxie0.2-14B-T4-preview) is a 14B parameter Apache-2.0 model fine-tuned on Qwen3-14B scoring 91/117 on a custom educational reasoning and synthesis evaluation suite with GGUF and Ollama artifacts and 260 monthly downloads (as of Dec 2, 2026). Moxie 0.1 (KingJet999/Moxie0.1) is a 7B coder fine-tune on Qwen2.5-Coder-7B-Instruct with 50 total downloads.",
+      "King Jethro publishes open-weight language models under KingJet999 on Hugging Face. Moxie 0.2 (KingJet999/Moxie0.2-14B-T4-preview) is a 14B parameter Apache-2.0 model fine-tuned on Qwen3-14B scoring 91/117 on a custom educational reasoning and synthesis evaluation suite with GGUF and Ollama artifacts and 357 monthly downloads (as of Dec 28, 2026). Moxie 0.1 (KingJet999/Moxie0.1) is a 7B coder fine-tune on Qwen2.5-Coder-7B-Instruct with 267 downloads in the last 30 days (as of Dec 28, 2026).",
   },
   {
     question:
