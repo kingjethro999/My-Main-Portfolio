@@ -220,7 +220,12 @@ export default async function ProjectDetailPage({
                     </span>
                     <span
                       className="tag tag-default tag-permanent"
-                      style={{ whiteSpace: "normal", textAlign: "center", height: "auto", padding: "0.5rem 1.4rem" }}
+                      style={{
+                        whiteSpace: "normal",
+                        textAlign: "center",
+                        height: "auto",
+                        padding: "0.5rem 1.4rem",
+                      }}
                     >
                       {project.role} | {project.year}
                     </span>

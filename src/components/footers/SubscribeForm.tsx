@@ -45,7 +45,10 @@ export default function SubscribeForm() {
           aria-live="polite"
           style={{ position: "static", marginBottom: "1.4rem", opacity: 1 }}
         >
-          <span className="reply__text" style={{ display: "block", marginBottom: "0.8rem" }}>
+          <span
+            className="reply__text"
+            style={{ display: "block", marginBottom: "0.8rem" }}
+          >
             {composeState.popupBlocked
               ? `Popup blocked. Use Open in Gmail below to message ${PROFILE.email}.`
               : `Gmail compose opened for ${PROFILE.email}.`}

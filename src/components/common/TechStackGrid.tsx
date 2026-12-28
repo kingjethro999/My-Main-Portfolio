@@ -71,7 +71,10 @@ export default function TechStackGrid({
         (card) => card.offsetTop > fourthCard.offsetTop + 4,
       );
       if (peekCard) {
-        const peekAmount = Math.min(42, Math.round(peekCard.offsetHeight * 0.52));
+        const peekAmount = Math.min(
+          42,
+          Math.round(peekCard.offsetHeight * 0.52),
+        );
         collapsed = peekCard.offsetTop + peekAmount;
       }
     } else {

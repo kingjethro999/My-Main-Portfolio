@@ -55,7 +55,9 @@ function buildContactComposeLinks(data: ContactFormValues) {
 }
 
 export default function ContactForm() {
-  const [composeResult, setComposeResult] = useState<ComposeResult | null>(null);
+  const [composeResult, setComposeResult] = useState<ComposeResult | null>(
+    null,
+  );
 
   const {
     register,

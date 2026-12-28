@@ -19,16 +19,11 @@ const POPULAR_SLUGS = [
   "goo-cli",
 ];
 
-const TICKER_ITEMS = [
-  "404",
-  "ROUTE NOT FOUND",
-  "KING JETHRO",
-  "SYSTEMS & AI",
-];
+const TICKER_ITEMS = ["404", "ROUTE NOT FOUND", "KING JETHRO", "SYSTEMS & AI"];
 
 export default function NotFound() {
   const popularProjects = POPULAR_SLUGS.map((slug) =>
-    PROJECTS.find((p) => p.slug === slug)
+    PROJECTS.find((p) => p.slug === slug),
   ).filter((p): p is NonNullable<typeof p> => Boolean(p));
 
   return (
@@ -137,7 +132,10 @@ export default function NotFound() {
           {[0, 1, 2, 3].map((repeatIdx) => (
             <div key={repeatIdx} className="kj-404__ticker-group">
               {TICKER_ITEMS.map((label) => (
-                <span key={`${repeatIdx}-${label}`} className="kj-404__ticker-item">
+                <span
+                  key={`${repeatIdx}-${label}`}
+                  className="kj-404__ticker-item"
+                >
                   <span>{label}</span>
                   <span className="kj-404__ticker-dot">✦</span>
                 </span>

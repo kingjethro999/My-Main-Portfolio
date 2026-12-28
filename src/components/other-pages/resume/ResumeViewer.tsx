@@ -1,11 +1,6 @@
 "use client";
 
-import React, {
-  useCallback,
-  useEffect,
-  useRef,
-  useState,
-} from "react";
+import React, { useCallback, useEffect, useRef, useState } from "react";
 import type {
   PDFDocumentLoadingTask,
   PDFPageProxy,
@@ -90,7 +85,11 @@ export default function ResumeViewer({
         }
 
         const loadedPages: PDFPageProxy[] = [];
-        for (let pageNumber = 1; pageNumber <= loadedDoc.numPages; pageNumber += 1) {
+        for (
+          let pageNumber = 1;
+          pageNumber <= loadedDoc.numPages;
+          pageNumber += 1
+        ) {
           const page = await loadedDoc.getPage(pageNumber);
           loadedPages.push(page);
         }
@@ -108,7 +107,8 @@ export default function ResumeViewer({
         if (!didSetInitialFitRef.current) {
           didSetInitialFitRef.current = true;
           const fit = computeFitWidthScale();
-          const initialScale = window.innerWidth >= 1024 ? Math.min(1.45, fit) : fit;
+          const initialScale =
+            window.innerWidth >= 1024 ? Math.min(1.45, fit) : fit;
           setScale(initialScale);
         }
       } catch (err) {
@@ -266,8 +266,14 @@ export default function ResumeViewer({
     const onResize = () => {
       const btn = floatBtnRef.current;
       if (!btn) return;
-      const maxLeftShift = Math.max(0, window.innerWidth - btn.offsetWidth - 36);
-      const maxUpShift = Math.max(0, window.innerHeight - btn.offsetHeight - 36);
+      const maxLeftShift = Math.max(
+        0,
+        window.innerWidth - btn.offsetWidth - 36,
+      );
+      const maxUpShift = Math.max(
+        0,
+        window.innerHeight - btn.offsetHeight - 36,
+      );
       setDragOffset((prev) => ({
         x: Math.min(12, Math.max(-maxLeftShift, prev.x)),
         y: Math.min(12, Math.max(-maxUpShift, prev.y)),
@@ -375,11 +381,7 @@ export default function ResumeViewer({
         </div>
       </div>
 
-      <div
-        ref={stageRef}
-        className="kj-resume-stage"
-        data-lenis-prevent
-      >
+      <div ref={stageRef} className="kj-resume-stage" data-lenis-prevent>
         {loading ? (
           <div className="kj-resume-state">
             <p className="t-bright t-large">Loading resume...</p>

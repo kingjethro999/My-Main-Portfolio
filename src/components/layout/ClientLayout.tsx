@@ -900,7 +900,9 @@ function ScrollReset() {
         ).matches;
         const targetTop = Math.max(
           0,
-          target.getBoundingClientRect().top + window.scrollY + HASH_SCROLL_OFFSET,
+          target.getBoundingClientRect().top +
+            window.scrollY +
+            HASH_SCROLL_OFFSET,
         );
 
         if (reducedMotion) {
@@ -941,13 +943,7 @@ function ScrollReset() {
 
   useEffect(() => {
     const onDocumentClick = (e: MouseEvent) => {
-      if (
-        e.button !== 0 ||
-        e.metaKey ||
-        e.ctrlKey ||
-        e.shiftKey ||
-        e.altKey
-      ) {
+      if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) {
         return;
       }
 
